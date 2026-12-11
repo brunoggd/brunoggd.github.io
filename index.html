@@ -1,352 +1,1535 @@
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bruno González · Desarrollador en formación</title>
-<meta name="description" content="Estudiante de la Tecnicatura Universitaria en Programación (UTN). Desarrollo web, backend y aplicaciones que resuelven problemas reales.">
-<style>
-  :root {
-    --bg: #e9eff9;
-    --bg-glow: rgba(106, 139, 255, .16);
-    --ink: #14213d;
-    --muted: #46547a;
-    --accent: #2b55f5;
-    --accent-ink: #ffffff;
-    --panel: rgba(255, 255, 255, .72);
-    --panel-inner: rgba(255, 255, 255, .85);
-    --line: rgba(255, 255, 255, .95);
-    --edge: rgba(20, 33, 61, .08);
-    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0d1325;
-      --bg-glow: rgba(80, 110, 240, .14);
-      --ink: #eaf0ff;
-      --muted: #a9b6d6;
-      --accent: #86a2ff;
-      --accent-ink: #0a1022;
-      --panel: rgba(255, 255, 255, .06);
-      --panel-inner: rgba(255, 255, 255, .08);
-      --line: rgba(255, 255, 255, .2);
-      --edge: rgba(255, 255, 255, .1);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bruno González · Desarrollador en formación</title>
+
+  <meta name="description"
+    content="Estudiante de la Tecnicatura Universitaria en Programación (UTN). Desarrollo web, backend y aplicaciones que resuelven problemas reales.">
+
+  <style>
+    /* =====================================================
+       VARIABLES Y TEMAS · PALETA MONOCROMÁTICA
+    ===================================================== */
+
+    :root {
+      color-scheme: light;
+
+      --bg: #f4f4f5;
+      --bg-glow: rgba(82, 82, 91, .09);
+
+      --ink: #18181b;
+      --muted: #52525b;
+
+      --accent: #27272a;
+      --accent-ink: #ffffff;
+
+      --panel: rgba(255, 255, 255, .88);
+      --panel-inner: rgba(255, 255, 255, .96);
+
+      --line: rgba(255, 255, 255, .95);
+      --edge: rgba(24, 24, 27, .07);
+
+      --galaxy-blue: rgba(161, 161, 170, .13);
+      --galaxy-purple: rgba(113, 113, 122, .09);
+      --galaxy-cyan: rgba(212, 212, 216, .2);
+
+      --icon-filter: grayscale(1) brightness(0);
+      --button-icon-filter: grayscale(1) brightness(0) invert(1);
+      --ghost-icon-filter: grayscale(1) brightness(0);
+
+      --avatar-status: #a7e8c1;
+
+      --font: system-ui, -apple-system, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
     }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0d1325;
-    --bg-glow: rgba(80, 110, 240, .14);
-    --ink: #eaf0ff;
-    --muted: #a9b6d6;
-    --accent: #86a2ff;
-    --accent-ink: #0a1022;
-    --panel: rgba(255, 255, 255, .06);
-    --panel-inner: rgba(255, 255, 255, .08);
-    --line: rgba(255, 255, 255, .2);
-    --edge: rgba(255, 255, 255, .1);
-  }
 
-  * { box-sizing: border-box; }
-  html { background: var(--bg); scroll-behavior: smooth; }
-  body {
-    margin: 0; min-height: 100vh; color: var(--ink);
-    font-family: var(--font); font-size: 1.0625rem; line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    /* Un único degradé estático en el fondo, sin capas fijas ni filtros */
-    background: radial-gradient(70rem 36rem at 50% -8rem, var(--bg-glow), transparent 70%);
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
-  h1, h2, h3 { letter-spacing: -.02em; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
 
-  .wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+        --bg: #09090b;
+        --bg-glow: rgba(212, 212, 216, .08);
 
-  /* Efecto "vidrio" barato: fondo translúcido + borde claro, sin desenfoque ni sombras grandes */
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    box-shadow: 0 1px 0 var(--edge);
-  }
+        --ink: #fafafa;
+        --muted: #a1a1aa;
 
-  .top { display: flex; justify-content: space-between; align-items: center; margin-top: .75rem; padding: .5rem .6rem .5rem 1.4rem; border-radius: 999px; }
-  .top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-  .top nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: .95rem; }
-  .top nav a:hover { color: var(--ink); }
-  .theme {
-    border: 1px solid var(--line); background: var(--panel-inner); color: var(--ink);
-    width: 2.4rem; height: 2.4rem; border-radius: 50%; cursor: pointer; font-size: 1.05rem;
-  }
+        --accent: #e4e4e7;
+        --accent-ink: #18181b;
 
-  .hero {
-    display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center;
-    margin-top: 1.25rem; padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: 2rem;
-  }
-  .hero h1 { font-weight: 800; line-height: 1.05; font-size: clamp(2.3rem, 6.5vw, 4.2rem); margin: 0 0 1rem; }
-  .role { font-weight: 500; font-size: 1.2rem; margin: 0 0 1.25rem; color: var(--muted); }
-  .bio { max-width: 38rem; margin: 0 0 .9rem; color: var(--muted); }
-  .bio strong { color: var(--ink); font-weight: 600; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+        --panel: rgba(255, 255, 255, .055);
+        --panel-inner: rgba(255, 255, 255, .075);
 
-  .btn {
-    display: inline-flex; align-items: center; text-decoration: none; font-weight: 600;
-    padding: .75rem 1.3rem; border-radius: 999px;
-    color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent);
-  }
-  .btn:hover { opacity: .9; }
-  .btn.ghost { color: var(--ink); background: var(--panel-inner); border-color: var(--line); }
+        --line: rgba(255, 255, 255, .12);
+        --edge: rgba(255, 255, 255, .07);
 
-  .avatar { position: relative; width: clamp(9rem, 22vw, 14rem); aspect-ratio: 1; }
-  .avatar img, .avatar .fallback {
-    width: 100%; height: 100%; border-radius: 32%; object-fit: cover; display: block;
-    border: 4px solid var(--line);
-  }
-  .avatar .fallback {
-    display: none; place-items: center; background: var(--accent);
-    color: var(--accent-ink); font-weight: 800; font-size: 3.5rem;
-  }
-  .avatar::after { /* pelota de tenis: guiño al proyecto principal */
-    content: ""; position: absolute; right: -.4rem; bottom: .6rem; width: 2.2rem; height: 2.2rem;
-    border-radius: 50%; background: #d7f04b; border: 3px solid var(--line);
-  }
+        --galaxy-blue: rgba(212, 212, 216, .09);
+        --galaxy-purple: rgba(161, 161, 170, .07);
+        --galaxy-cyan: rgba(244, 244, 245, .055);
 
-  section { margin-top: 1.25rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 1.75rem; content-visibility: auto; contain-intrinsic-size: auto 30rem; }
-  h2 { font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 .5rem; line-height: 1.15; }
-  .lead { color: var(--muted); margin: 0 0 1.75rem; max-width: 36rem; }
+        --icon-filter: grayscale(1) brightness(0) invert(1);
+        --button-icon-filter: grayscale(1) brightness(0);
+        --ghost-icon-filter: grayscale(1) brightness(0) invert(1);
 
-  .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
-  .stack h3 { font-size: 1.1rem; margin: 0 0 .75rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
-  .chips li { padding: .3rem .85rem; border-radius: 999px; font-size: .92rem; font-weight: 500; background: var(--panel-inner); border: 1px solid var(--line); }
+        --avatar-status: #a3e6bd;
+      }
+    }
 
-  .projects { display: grid; gap: 1rem; }
-  .project {
-    display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center;
-    padding: 1.4rem; border-radius: 1.4rem; background: var(--panel-inner); border: 1px solid var(--line);
-  }
-  .project .icon { font-size: 2.1rem; width: 3.8rem; height: 3.8rem; display: grid; place-items: center; border-radius: 1.1rem; background: var(--panel); border: 1px solid var(--line); }
-  .project h3 { font-size: 1.3rem; margin: 0 0 .25rem; }
-  .project p { margin: 0 0 .75rem; color: var(--muted); max-width: 40rem; }
-  .project.main { border: 2px solid var(--accent); }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
 
-  .others-scroll {
-    max-height: clamp(18rem, 55vh, 24rem);
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: .25rem .45rem .25rem .25rem;
-    scrollbar-gutter: stable;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent) transparent;
-  }
-  .others {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    grid-auto-rows: 7.25rem;
-    gap: .75rem;
-  }
-  .others li { min-width: 0; }
-  .others a {
-    display: flex;
-    align-items: center;
-    gap: .8rem;
-    width: 100%;
-    height: 100%;
-    padding: .9rem 1rem;
-    border-radius: 1.1rem;
-    background: var(--panel-inner);
-    border: 1px solid var(--line);
-    color: inherit;
-    text-decoration: none;
-    transition: transform .2s, border-color .2s, background-color .2s;
-  }
-  .others a:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .others a:focus-visible { outline-offset: -3px; }
-  .others .ico { flex: 0 0 auto; font-size: 1.2rem; }
-  .others a > div { min-width: 0; }
-  .others b {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    font-weight: 600;
-  }
-  .others span {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    color: var(--muted);
-    font-size: .95rem;
-  }
-  .others-scroll::-webkit-scrollbar { width: 8px; }
-  .others-scroll::-webkit-scrollbar-track { background: transparent; }
-  .others-scroll::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--muted) 45%, transparent);
-    border: 2px solid transparent;
-    border-radius: 999px;
-    background-clip: padding-box;
-  }
-  .others-scroll::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
-    border: 2px solid transparent;
-    background-clip: padding-box;
-  }
+      --bg: #09090b;
+      --bg-glow: rgba(212, 212, 216, .08);
 
-  .contact { display: flex; flex-wrap: wrap; gap: .75rem; }
-  footer { text-align: center; padding: 2rem 0 3rem; color: var(--muted); }
+      --ink: #fafafa;
+      --muted: #a1a1aa;
 
-  @media (max-width: 720px) {
-    .hero { grid-template-columns: 1fr; padding-top: 1.5rem; }
-    .avatar { order: -1; }
-    .project { grid-template-columns: 1fr; }
-    .project .icon { width: 3.2rem; height: 3.2rem; font-size: 1.8rem; }
-    .project .btn { justify-self: start; }
-    .top { padding-left: 1rem; }
-    .top nav { gap: .9rem; }
-  }
-</style>
+      --accent: #e4e4e7;
+      --accent-ink: #18181b;
+
+      --panel: rgba(255, 255, 255, .055);
+      --panel-inner: rgba(255, 255, 255, .075);
+
+      --line: rgba(255, 255, 255, .12);
+      --edge: rgba(255, 255, 255, .07);
+
+      --galaxy-blue: rgba(212, 212, 216, .09);
+      --galaxy-purple: rgba(161, 161, 170, .07);
+      --galaxy-cyan: rgba(244, 244, 245, .055);
+
+      --icon-filter: grayscale(1) brightness(0) invert(1);
+      --button-icon-filter: grayscale(1) brightness(0);
+      --ghost-icon-filter: grayscale(1) brightness(0) invert(1);
+
+      --avatar-status: #a3e6bd;
+    }
+
+    /* =====================================================
+       RESET Y BASE
+    ===================================================== */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+
+      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg);
+      overflow-x: clip;
+
+      background-image:
+        radial-gradient(ellipse at 15% 15%,
+          var(--galaxy-blue),
+          transparent 38%),
+        radial-gradient(ellipse at 85% 35%,
+          var(--galaxy-purple),
+          transparent 35%),
+        radial-gradient(ellipse at 50% 90%,
+          var(--galaxy-cyan),
+          transparent 40%),
+        radial-gradient(70rem 36rem at 50% -8rem,
+          var(--bg-glow),
+          transparent 70%);
+    }
+
+    /* =====================================================
+       FONDO GALÁCTICO
+    ===================================================== */
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, rgba(63, 63, 70, .65) 50%, transparent 100%),
+        radial-gradient(1px 1px at 30% 65%, rgba(63, 63, 70, .55) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 50% 35%, rgba(63, 63, 70, .6) 50%, transparent 100%),
+        radial-gradient(1px 1px at 75% 80%, rgba(63, 63, 70, .5) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 90% 15%, rgba(63, 63, 70, .6) 50%, transparent 100%);
+
+      background-size: 450px 450px;
+      opacity: .16;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) body::before {
+        opacity: .32;
+
+        background-image:
+          radial-gradient(1.5px 1.5px at 10% 20%, rgba(255, 255, 255, .75) 50%, transparent 100%),
+          radial-gradient(1px 1px at 30% 65%, rgba(255, 255, 255, .65) 50%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 50% 35%, rgba(255, 255, 255, .7) 50%, transparent 100%),
+          radial-gradient(1px 1px at 75% 80%, rgba(255, 255, 255, .6) 50%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 90% 15%, rgba(255, 255, 255, .7) 50%, transparent 100%);
+      }
+    }
+
+    :root[data-theme="dark"] body::before {
+      opacity: .32;
+
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, rgba(255, 255, 255, .75) 50%, transparent 100%),
+        radial-gradient(1px 1px at 30% 65%, rgba(255, 255, 255, .65) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 50% 35%, rgba(255, 255, 255, .7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 75% 80%, rgba(255, 255, 255, .6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 90% 15%, rgba(255, 255, 255, .7) 50%, transparent 100%);
+    }
+
+    /* =====================================================
+       CONTENEDOR PRINCIPAL
+    ===================================================== */
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+
+      width: min(1100px, calc(100% - 3rem));
+      margin-inline: auto;
+      padding-top: .75rem;
+    }
+
+    /* =====================================================
+       ACCESIBILIDAD Y BASE
+    ===================================================== */
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 10px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -.02em;
+    }
+
+    /* =====================================================
+       ICONOS LOCALES MONOCROMÁTICOS
+    ===================================================== */
+
+    .icon-svg,
+    .heading-icon,
+    .project .icon img,
+    .others .ico img,
+    .theme img {
+      filter: var(--icon-filter);
+    }
+
+    .icon-svg {
+      display: inline-block;
+      width: 1.25rem;
+      height: 1.25rem;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .heading-icon {
+      width: 1.4rem;
+      height: 1.4rem;
+      vertical-align: -3px;
+      margin-right: .35rem;
+    }
+
+    .project .icon img {
+      width: 2rem;
+      height: 2rem;
+      object-fit: contain;
+    }
+
+    .project .icon .tennis-icon {
+      width: 2.3rem;
+      height: 2.3rem;
+    }
+
+    .others .ico img {
+      width: 1.45rem;
+      height: 1.45rem;
+      object-fit: contain;
+    }
+
+    .btn .icon-svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      margin-right: .45rem;
+      filter: var(--button-icon-filter);
+    }
+
+    .btn.ghost .icon-svg {
+      filter: var(--ghost-icon-filter);
+    }
+
+    /* =====================================================
+       PANEL
+    ===================================================== */
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 0 var(--edge);
+    }
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0;
+      padding: .5rem .6rem .5rem 1.4rem;
+      border-radius: 999px;
+    }
+
+    .top nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .top nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: .95rem;
+      transition: color .2s;
+    }
+
+    .top nav a:hover {
+      color: var(--ink);
+    }
+
+    .theme {
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: var(--panel-inner);
+      color: var(--ink);
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .theme:hover {
+      background: var(--panel);
+      transform: rotate(12deg);
+    }
+
+    .theme img {
+      width: 1.15rem;
+      height: 1.15rem;
+      object-fit: contain;
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2.5rem;
+      align-items: center;
+      margin-top: 1.25rem;
+      padding: clamp(1.75rem, 5vw, 3.5rem);
+      border-radius: 2rem;
+    }
+
+    .hero h1 {
+      font-weight: 800;
+      line-height: 1.05;
+      font-size: clamp(2.3rem, 6.5vw, 4.2rem);
+      margin: 0 0 1rem;
+    }
+
+    .role {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+
+      font-weight: 500;
+      font-size: 1.2rem;
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+    }
+
+    .role .icon-svg {
+      flex: 0 0 auto;
+    }
+
+    .bio {
+      max-width: 38rem;
+      margin: 0 0 .9rem;
+      color: var(--muted);
+    }
+
+    .bio strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 600;
+      padding: .75rem 1.3rem;
+      border-radius: 999px;
+      color: var(--accent-ink);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      transition:
+        opacity .2s,
+        transform .2s,
+        background-color .2s,
+        border-color .2s;
+    }
+
+    .btn:hover {
+      opacity: .88;
+      transform: translateY(-2px);
+    }
+
+    .btn.ghost {
+      color: var(--ink);
+      background: var(--panel-inner);
+      border-color: var(--line);
+    }
+
+    .btn.ghost:hover {
+      background: var(--panel);
+      border-color: var(--muted);
+    }
+
+    /* =====================================================
+       FOTO DE PERFIL E INDICADOR DE ESTADO
+    ===================================================== */
+
+    .avatar {
+      position: relative;
+      width: clamp(9rem, 22vw, 14rem);
+      aspect-ratio: 1;
+      isolation: isolate;
+    }
+
+    .avatar img,
+    .avatar .fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 32%;
+      object-fit: cover;
+      display: block;
+      border: 4px solid var(--line);
+    }
+
+    .avatar img {
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar .fallback {
+      display: none;
+      place-items: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 800;
+      font-size: 3.5rem;
+    }
+
+    /* Indicador de estado: tamaño y distribución personalizados */
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+
+      right: -.4rem;
+      bottom: .6rem;
+
+      width: 2.2rem;
+      height: 2.2rem;
+
+      border-radius: 50%;
+      border: 3px solid var(--line);
+
+      background: linear-gradient(
+        145deg,
+        #d1fae5 0%,
+        var(--avatar-status) 55%,
+        #86d6a8 100%
+      );
+
+      box-shadow:
+        0 2px 8px rgba(74, 160, 112, .25),
+        inset 0 1px 2px rgba(255, 255, 255, .7);
+    }
+
+    /* =====================================================
+       SECCIONES
+    ===================================================== */
+
+    section {
+      margin-top: 1.25rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border-radius: 1.75rem;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 30rem;
+    }
+
+    h2 {
+      font-weight: 700;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      margin: 0 0 .5rem;
+      line-height: 1.15;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 1.75rem;
+      max-width: 36rem;
+    }
+
+    /* =====================================================
+       TECNOLOGÍAS
+    ===================================================== */
+
+    .stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stack h3 {
+      font-size: 1.1rem;
+      margin: 0 0 .75rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      padding: .3rem .85rem;
+      border-radius: 999px;
+      font-size: .92rem;
+      font-weight: 500;
+      background: var(--panel-inner);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    /* =====================================================
+       PROYECTOS DESTACADOS
+    ===================================================== */
+
+    .projects {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.4rem;
+      border-radius: 1.4rem;
+      background: var(--panel-inner);
+      border: 1px solid var(--line);
+      min-width: 0;
+      transition:
+        border-color .2s,
+        background-color .2s;
+    }
+
+    .project .icon {
+      font-size: 2.1rem;
+      width: 3.8rem;
+      height: 3.8rem;
+      display: grid;
+      place-items: center;
+      border-radius: 1.1rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    .project h3 {
+      font-size: 1.3rem;
+      margin: 0 0 .25rem;
+    }
+
+    .project p {
+      margin: 0 0 .75rem;
+      color: var(--muted);
+      max-width: 40rem;
+    }
+
+    .project.main {
+      border: 2px solid var(--accent);
+    }
+
+    /* =====================================================
+       OTROS PROYECTOS
+    ===================================================== */
+
+    .others-scroll {
+      max-height: clamp(18rem, 55vh, 24rem);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: .25rem .45rem .25rem .25rem;
+      scrollbar-gutter: stable;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+    }
+
+    .others {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      grid-auto-rows: 7.25rem;
+      gap: .75rem;
+    }
+
+    .others li {
+      min-width: 0;
+    }
+
+    .others a {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      width: 100%;
+      height: 100%;
+      padding: .9rem 1rem;
+      border-radius: 1.1rem;
+      background: var(--panel-inner);
+      border: 1px solid var(--line);
+      color: inherit;
+      text-decoration: none;
+      transition:
+        transform .2s,
+        border-color .2s,
+        background-color .2s;
+    }
+
+    .others a:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--panel);
+    }
+
+    .others a:focus-visible {
+      outline-offset: -3px;
+    }
+
+    .others .ico {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .others a>div {
+      min-width: 0;
+    }
+
+    .others b {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      font-weight: 600;
+    }
+
+    .others span {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .others-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .others-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .others-scroll::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--muted) 45%, transparent);
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background-clip: padding-box;
+    }
+
+    .others-scroll::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* =====================================================
+       CONTACTO Y FOOTER
+    ===================================================== */
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .contact .btn {
+      min-width: 0;
+      max-width: 100%;
+      gap: .45rem;
+    }
+
+    .contact .btn .icon-svg {
+      margin-right: 0;
+    }
+
+    .contact .btn span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+    }
+
+    /* =====================================================
+       ANIMACIONES AL DESPLAZARSE
+    ===================================================== */
+
+    .reveal {
+      opacity: 1;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transition: opacity .35s ease;
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .js .reveal.visible {
+      opacity: 1;
+    }
+
+    .projects .project:nth-child(2) {
+      --reveal-delay: 50ms;
+    }
+
+    .projects .project:nth-child(3) {
+      --reveal-delay: 100ms;
+    }
+
+    .others li:nth-child(2) {
+      --reveal-delay: 30ms;
+    }
+
+    .others li:nth-child(3) {
+      --reveal-delay: 60ms;
+    }
+
+    .others li:nth-child(4) {
+      --reveal-delay: 90ms;
+    }
+
+    .others li:nth-child(5) {
+      --reveal-delay: 120ms;
+    }
+
+    .others li:nth-child(6) {
+      --reveal-delay: 150ms;
+    }
+
+    .others li:nth-child(7) {
+      --reveal-delay: 180ms;
+    }
+
+    .others li:nth-child(8) {
+      --reveal-delay: 210ms;
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 900px) {
+      .wrap {
+        width: min(100% - 2rem, 760px);
+      }
+
+      .hero {
+        gap: 1.75rem;
+      }
+
+      .project {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .project .btn {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        width: calc(100% - 2rem);
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 1.5rem;
+      }
+
+      .avatar {
+        order: -1;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+      }
+
+      .project .btn {
+        grid-column: auto;
+        justify-self: start;
+      }
+
+      .project .icon {
+        width: 3.2rem;
+        height: 3.2rem;
+      }
+
+      .top {
+        padding-left: 1rem;
+      }
+
+      .top nav {
+        gap: .9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        width: calc(100% - 1.25rem);
+      }
+
+      .top {
+        border-radius: 1.25rem;
+        gap: .5rem;
+      }
+
+      .top nav {
+        gap: .65rem;
+      }
+
+      .top nav a {
+        font-size: .85rem;
+      }
+
+      .hero {
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+      }
+
+      section {
+        padding: 1.25rem;
+        border-radius: 1.4rem;
+      }
+
+      .contact {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .contact .btn {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+        overflow-wrap: anywhere;
+        border-radius: 1rem;
+      }
+
+      .contact .btn span {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .contact .btn .icon-svg {
+        flex-shrink: 0;
+      }
+
+      .others {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================
+       REDUCCIÓN DE MOVIMIENTO
+    ===================================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .js .reveal {
+        opacity: 1;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
 
-  <header class="top panel">
-    <nav aria-label="Secciones">
-      <a href="#tecnologias">Tecnologías</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <button class="theme" id="theme" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">🌓</button>
-  </header>
+  <div class="wrap">
 
-  <main>
-    <div class="hero panel">
-      <div>
-        <h1>¡Hola! Soy Bruno González 👋</h1>
-        <p class="role">💻 Desarrollador en formación · Estudiante de Programación</p>
-        <p class="bio">Estudio la <strong>Tecnicatura Universitaria en Programación</strong> en la Universidad Tecnológica Nacional (UTN).</p>
-        <p class="bio">Me interesa el desarrollo de software, especialmente el <strong>desarrollo web</strong>, la <strong>programación backend</strong> y la creación de aplicaciones que resuelvan problemas reales.</p>
-        <p class="bio">Me gusta aprender nuevas tecnologías, experimentar con diferentes herramientas y llevar mis conocimientos a proyectos prácticos.</p>
-        <div class="actions">
-          <a class="btn" href="#proyectos">Ver proyectos</a>
-          <a class="btn ghost" href="https://github.com/brunoggd" target="_blank" rel="noopener">Mi GitHub</a>
-        </div>
-      </div>
-      <div class="avatar">
-        <img src="https://github.com/brunoggd.png?size=320" width="224" height="224" decoding="async" fetchpriority="high"
-             alt="Foto de perfil de Bruno González"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-        <div class="fallback" aria-hidden="true">BG</div>
-      </div>
-    </div>
+    <!-- HEADER -->
 
-    <section id="tecnologias" class="panel">
-      <h2>🛠️ Tecnologías y herramientas</h2>
-      <p class="lead">Con lo que trabajo en mis proyectos.</p>
-      <div class="stack">
+    <header class="top panel">
+
+      <nav aria-label="Secciones">
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button class="theme" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro"
+        title="Cambiar tema">
+
+        <img src="./assets/icons/sun-moon.svg" alt="" id="theme-icon">
+
+      </button>
+
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+
+      <div class="hero panel reveal">
+
         <div>
-          <h3>Lenguajes</h3>
-          <ul class="chips">
-            <li>JavaScript</li><li>TypeScript</li><li>Python</li><li>HTML5</li><li>CSS3</li><li>SQL</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Frameworks y librerías</h3>
-          <ul class="chips">
-            <li>Angular</li><li>RxJS</li><li>Node.js</li><li>Express</li><li>PyQt</li><li>Pygame</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Bases de datos y herramientas</h3>
-          <ul class="chips">
-            <li>MySQL</li><li>Git</li><li>GitHub</li><li>REST APIs</li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
-    <section id="proyectos" class="panel">
-      <h2>🚀 Proyectos destacados</h2>
-      <p class="lead">Los que mejor muestran lo que sé hacer hoy.</p>
+          <h1>¡Hola! Soy Bruno González</h1>
 
-      <div class="projects">
-        <article class="project main">
-          <div class="icon" aria-hidden="true">🎾</div>
-          <div>
-            <h3>Gestor de Torneos de Tenis</h3>
-            <p>Aplicación web full-stack para organizar y administrar torneos de tenis, con gestión de participantes, sorteos, partidos y resultados.</p>
-            <ul class="chips"><li>Angular</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>MySQL</li></ul>
+          <p class="role">
+            <img src="./assets/icons/code.svg" class="icon-svg" alt="">
+            Desarrollador en formación · Estudiante de Programación
+          </p>
+
+          <p class="bio">
+            Estudio la
+            <strong>Tecnicatura Universitaria en Programación</strong>
+            en la Universidad Tecnológica Nacional (UTN).
+          </p>
+
+          <p class="bio">
+            Me interesa el desarrollo de software, especialmente el
+            <strong>desarrollo web</strong>, la
+            <strong>programación backend</strong> y la creación de
+            aplicaciones que resuelvan problemas reales.
+          </p>
+
+          <p class="bio">
+            Me gusta aprender nuevas tecnologías, experimentar con
+            diferentes herramientas y llevar mis conocimientos a
+            proyectos prácticos.
+          </p>
+
+          <div class="actions">
+
+            <a class="btn" href="#proyectos">
+              <img src="./assets/icons/folder-open.svg" class="icon-svg" alt="">
+              Ver proyectos
+            </a>
+
+            <a class="btn ghost" href="https://github.com/brunoggd" target="_blank" rel="noopener noreferrer">
+
+              <img src="./assets/icons/github.svg" class="icon-svg" alt="">
+
+              Mi GitHub
+            </a>
+
           </div>
-          <a class="btn" href="https://github.com/brunoggd/proyecto-final-TUP-Bruno-Gonzalez" target="_blank" rel="noopener noreferrer">Ver repositorio</a>
-        </article>
 
-        <article class="project">
-          <div class="icon" aria-hidden="true">📋</div>
+        </div>
+
+        <div class="avatar">
+
+          <img src="https://github.com/brunoggd.png?size=320" width="224" height="224" decoding="async"
+            fetchpriority="high" alt="Foto de perfil de Bruno González"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+          <div class="fallback" aria-hidden="true">BG</div>
+
+        </div>
+
+      </div>
+
+      <!-- TECNOLOGÍAS -->
+
+      <section id="tecnologias" class="panel reveal">
+
+        <h2>
+          <img src="./assets/icons/wrench.svg" class="heading-icon" alt="">
+          Tecnologías y herramientas
+        </h2>
+
+        <p class="lead">
+          Con lo que trabajo en mis proyectos.
+        </p>
+
+        <div class="stack">
+
           <div>
-            <h3>Gestor de Tareas</h3>
-            <p>Aplicación de escritorio para administrar tareas con prioridades, calendario, persistencia de datos y personalización de temas.</p>
-            <ul class="chips"><li>Python</li><li>PyQt</li><li>MySQL</li></ul>
-          </div>
-          <a class="btn ghost" href="https://github.com/brunoggd/gestor-de-tareas-pyqt" target="_blank" rel="noopener noreferrer">Ver repositorio</a>
-        </article>
+            <h3>Lenguajes</h3>
 
-        <article class="project">
-          <div class="icon" aria-hidden="true">🛒</div>
+            <ul class="chips">
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>Python</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+
           <div>
-            <h3>Mini Store</h3>
-            <p>Aplicación web hecha con Angular para explorar productos, buscar y navegar mediante paginación.</p>
-            <ul class="chips"><li>Angular</li><li>TypeScript</li><li>DummyJSON API</li></ul>
+            <h3>Frameworks y librerías</h3>
+
+            <ul class="chips">
+              <li>Angular</li>
+              <li>RxJS</li>
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>PyQt</li>
+              <li>Pygame</li>
+            </ul>
           </div>
-          <a class="btn ghost" href="https://github.com/brunoggd/mini-store-angular" target="_blank" rel="noopener noreferrer">Ver repositorio</a>
-        </article>
-      </div>
-    </section>
 
-    <section id="otros" class="panel">
-      <h2>📂 Otros proyectos</h2>
-      <p class="lead">Explorá más proyectos y visitá sus repositorios seleccionando cada tarjeta.</p>
-      <div class="others-scroll">
-        <ul class="others">
-          <li><a href="https://github.com/brunoggd/buscador-de-libros" target="_blank" rel="noopener noreferrer"><span class="ico">📚</span><div><b>Buscador de libros</b><span>JavaScript, Web Components y Open Library API</span></div></a></li>
-          <li><a href="https://github.com/brunoggd/editor-boton-avanzado" target="_blank" rel="noopener noreferrer"><span class="ico">🎨</span><div><b>Editor de botones avanzado</b><span>JavaScript y CSS</span></div></a></li>
-          <li><a href="https://github.com/brunoggd/app-notas-angular" target="_blank" rel="noopener noreferrer"><span class="ico">📝</span><div><b>Aplicación de notas</b><span>Angular y Beeceptor</span></div></a></li>
-          <li><a href="https://github.com/brunoggd/wiki-boca-juniors" target="_blank" rel="noopener noreferrer"><span class="ico">🔵🟡</span><div><b>Wiki de Boca Juniors</b><span>JavaScript y TheSportsDB API</span></div></a></li>
-          <li><a href="https://github.com/brunoggd/buscador-de-jugadores" target="_blank" rel="noopener noreferrer"><span class="ico">⚽</span><div><b>Buscador de jugadores</b><span>JavaScript y TheSportsDB API</span></div></a></li>
-          <li><a href="https://github.com/brunoggd/ejercicios-y-practicas-python" target="_blank" rel="noopener noreferrer"><span class="ico">🐍</span><div><b>Ejercicios de Python</b><span>Prácticas de lógica y fundamentos de programación</span></div></a></li>
-          <li><a href="https://github.com/brunoggd/wiki-ysy-a" target="_blank" rel="noopener noreferrer"><span class="ico">🎤</span><div><b>Wiki de YSY A</b><span>HTML y CSS</span></div></a></li>
-          <li><a href="https://github.com/brunoggd/reproductor-discos-ysy-a" target="_blank" rel="noopener noreferrer"><span class="ico">💿</span><div><b>Reproductor de discos - YSY A</b><span>Angular, TypeScript y RxJS (BehaviorSubject)</span></div></a></li>
-        </ul>
-      </div>
-    </section>
+          <div>
+            <h3>Bases de datos y herramientas</h3>
 
-    <section id="contacto" class="panel">
-      <h2>📫 Contacto</h2>
-      <p class="lead">Si querés charlar o ver más de mi trabajo, escribime.</p>
-      <div class="contact">
-        <a class="btn" href="https://github.com/brunoggd" target="_blank" rel="noopener">GitHub: brunoggd</a>
-        <a class="btn" href="https://www.linkedin.com/in/bruno-gonzalez-58b815399" target="_blank" rel="noopener">LinkedIn: Bruno González</a>
-        <a class="btn ghost" href="mailto:brunobrunito048@gmail.com">brunobrunito048@gmail.com</a>
-      </div>
-    </section>
-  </main>
+            <ul class="chips">
+              <li>MySQL</li>
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>REST APIs</li>
+            </ul>
+          </div>
 
-  <footer>⭐ Gracias por visitar mi perfil.</footer>
-</div>
+        </div>
 
-<script>
-  // Botón de tema: alterna entre claro y oscuro (por defecto sigue al sistema)
-  (function () {
-    var root = document.documentElement;
-    document.getElementById('theme').addEventListener('click', function () {
-      var dark = root.getAttribute('data-theme') === 'dark' ||
-        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      root.setAttribute('data-theme', dark ? 'light' : 'dark');
-    });
-  })();
-</script>
+      </section>
+
+      <!-- PROYECTOS DESTACADOS -->
+
+      <section id="proyectos" class="panel reveal">
+
+        <h2>
+          <img src="./assets/icons/rocket.svg" class="heading-icon" alt="">
+          Proyectos destacados
+        </h2>
+
+        <p class="lead">
+          Los que mejor muestran lo que sé hacer hoy.
+        </p>
+
+        <div class="projects">
+
+          <!-- GESTOR DE TORNEOS -->
+
+          <article class="project main reveal">
+
+            <div class="icon" aria-hidden="true">
+
+              <img src="./assets/icons/tennis-ball.svg" class="tennis-icon" alt="">
+
+            </div>
+
+            <div>
+
+              <h3>Gestor de Torneos de Tenis</h3>
+
+              <p>
+                Aplicación web full-stack para organizar y
+                administrar torneos de tenis, con gestión de
+                participantes, sorteos, partidos y resultados.
+              </p>
+
+              <ul class="chips">
+                <li>Angular</li>
+                <li>TypeScript</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>MySQL</li>
+              </ul>
+
+            </div>
+
+            <a class="btn" href="https://github.com/brunoggd/proyecto-final-TUP-Bruno-Gonzalez" target="_blank"
+              rel="noopener noreferrer">
+              Ver repositorio
+            </a>
+
+          </article>
+
+          <!-- GESTOR DE TAREAS -->
+
+          <article class="project reveal">
+
+            <div class="icon" aria-hidden="true">
+
+              <img src="./assets/icons/list-checks.svg" alt="">
+
+            </div>
+
+            <div>
+
+              <h3>Gestor de Tareas</h3>
+
+              <p>
+                Aplicación de escritorio para administrar tareas
+                con prioridades, calendario, persistencia de datos
+                y personalización de temas.
+              </p>
+
+              <ul class="chips">
+                <li>Python</li>
+                <li>PyQt</li>
+                <li>MySQL</li>
+              </ul>
+
+            </div>
+
+            <a class="btn ghost" href="https://github.com/brunoggd/gestor-de-tareas-pyqt" target="_blank"
+              rel="noopener noreferrer">
+              Ver repositorio
+            </a>
+
+          </article>
+
+          <!-- MINI STORE -->
+
+          <article class="project reveal">
+
+            <div class="icon" aria-hidden="true">
+
+              <img src="./assets/icons/shopping-cart.svg" alt="">
+
+            </div>
+
+            <div>
+
+              <h3>Mini Store</h3>
+
+              <p>
+                Aplicación web hecha con Angular para explorar
+                productos, buscar y navegar mediante paginación.
+              </p>
+
+              <ul class="chips">
+                <li>Angular</li>
+                <li>TypeScript</li>
+                <li>DummyJSON API</li>
+              </ul>
+
+            </div>
+
+            <a class="btn ghost" href="https://github.com/brunoggd/mini-store-angular" target="_blank"
+              rel="noopener noreferrer">
+              Ver repositorio
+            </a>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- OTROS PROYECTOS -->
+
+      <section id="otros" class="panel reveal">
+
+        <h2>
+          <img src="./assets/icons/folder-open.svg" class="heading-icon" alt="">
+          Otros proyectos
+        </h2>
+
+        <p class="lead">
+          Explorá más proyectos y visitá sus repositorios
+          seleccionando cada tarjeta.
+        </p>
+
+        <div class="others-scroll">
+
+          <ul class="others">
+
+            <li class="reveal">
+              <a href="https://github.com/brunoggd/buscador-de-libros" target="_blank" rel="noopener noreferrer">
+
+                <span class="ico">
+                  <img src="./assets/icons/book-open.svg" alt="">
+                </span>
+
+                <div>
+                  <b>Buscador de libros</b>
+                  <span>JavaScript, Web Components y Open Library API</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="reveal">
+              <a href="https://github.com/brunoggd/editor-boton-avanzado" target="_blank" rel="noopener noreferrer">
+
+                <span class="ico">
+                  <img src="./assets/icons/palette.svg" alt="">
+                </span>
+
+                <div>
+                  <b>Editor de botones avanzado</b>
+                  <span>JavaScript y CSS</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="reveal">
+              <a href="https://github.com/brunoggd/app-notas-angular" target="_blank" rel="noopener noreferrer">
+
+                <span class="ico">
+                  <img src="./assets/icons/notebook-pen.svg" alt="">
+                </span>
+
+                <div>
+                  <b>Aplicación de notas</b>
+                  <span>Angular y Beeceptor</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="reveal">
+              <a href="https://github.com/brunoggd/wiki-boca-juniors" target="_blank" rel="noopener noreferrer">
+
+                <span class="ico">
+                  <img src="./assets/icons/shield.svg" alt="">
+                </span>
+
+                <div>
+                  <b>Wiki de Boca Juniors</b>
+                  <span>JavaScript y TheSportsDB API</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="reveal">
+              <a href="https://github.com/brunoggd/buscador-de-jugadores" target="_blank" rel="noopener noreferrer">
+
+                <span class="ico">
+                  <img src="./assets/icons/circle-dot.svg" alt="">
+                </span>
+
+                <div>
+                  <b>Buscador de jugadores</b>
+                  <span>JavaScript y TheSportsDB API</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="reveal">
+              <a href="https://github.com/brunoggd/ejercicios-y-practicas-python" target="_blank"
+                rel="noopener noreferrer">
+
+                <span class="ico">
+                  <img src="./assets/icons/code.svg" alt="">
+                </span>
+
+                <div>
+                  <b>Ejercicios de Python</b>
+                  <span>Prácticas de lógica y fundamentos de programación</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="reveal">
+              <a href="https://github.com/brunoggd/wiki-ysy-a" target="_blank" rel="noopener noreferrer">
+
+                <span class="ico">
+                  <img src="./assets/icons/mic.svg" alt="">
+                </span>
+
+                <div>
+                  <b>Wiki de YSY A</b>
+                  <span>HTML y CSS</span>
+                </div>
+              </a>
+            </li>
+
+            <li class="reveal">
+              <a href="https://github.com/brunoggd/reproductor-discos-ysy-a" target="_blank" rel="noopener noreferrer">
+
+                <span class="ico">
+                  <img src="./assets/icons/disc-3.svg" alt="">
+                </span>
+
+                <div>
+                  <b>Reproductor de discos - YSY A</b>
+                  <span>Angular, TypeScript y RxJS (BehaviorSubject)</span>
+                </div>
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+      <!-- CONTACTO -->
+
+      <section id="contacto" class="panel reveal">
+
+        <h2>
+          <img src="./assets/icons/mail.svg" class="heading-icon" alt="">
+          Contacto
+        </h2>
+
+        <p class="lead">
+          Si querés charlar o ver más de mi trabajo, escribime.
+        </p>
+
+        <div class="contact">
+
+          <a class="btn" href="https://github.com/brunoggd" target="_blank" rel="noopener noreferrer">
+
+            <img src="./assets/icons/github.svg" class="icon-svg" alt="">
+
+            <span>GitHub: brunoggd</span>
+          </a>
+
+          <a class="btn" href="https://www.linkedin.com/in/bruno-gonzalez-58b815399" target="_blank"
+            rel="noopener noreferrer">
+
+            <img src="./assets/icons/linkedin.svg" class="icon-svg" alt="">
+
+            <span>LinkedIn: Bruno González</span>
+          </a>
+
+          <a class="btn ghost" href="mailto:brunobrunito048@gmail.com">
+
+            <img src="./assets/icons/mail.svg" class="icon-svg" alt="">
+
+            <span>brunobrunito048@gmail.com</span>
+          </a>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+      Gracias por visitar mi perfil.
+    </footer>
+
+  </div>
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+
+  <script>
+
+    // Selector de tema claro y oscuro.
+    (function () {
+
+      const root = document.documentElement;
+      const button = document.getElementById('theme');
+      const icon = document.getElementById('theme-icon');
+
+      const mediaQuery = window.matchMedia(
+        '(prefers-color-scheme: dark)'
+      );
+
+      function esTemaOscuro() {
+
+        return root.getAttribute('data-theme') === 'dark' ||
+          (
+            !root.getAttribute('data-theme') &&
+            mediaQuery.matches
+          );
+
+      }
+
+      function actualizarIcono() {
+
+        const temaOscuro = esTemaOscuro();
+
+        icon.src = temaOscuro
+          ? './assets/icons/sun.svg'
+          : './assets/icons/moon.svg';
+
+        button.setAttribute(
+          'aria-label',
+          temaOscuro
+            ? 'Cambiar al tema claro'
+            : 'Cambiar al tema oscuro'
+        );
+
+      }
+
+      button.addEventListener('click', function () {
+
+        const dark = esTemaOscuro();
+
+        root.setAttribute(
+          'data-theme',
+          dark ? 'light' : 'dark'
+        );
+
+        actualizarIcono();
+
+      });
+
+      // Actualizar el ícono si cambia el tema del sistema.
+      mediaQuery.addEventListener('change', function () {
+
+        if (!root.hasAttribute('data-theme')) {
+          actualizarIcono();
+        }
+
+      });
+
+      actualizarIcono();
+
+    })();
+
+    // Animaciones de aparición al desplazarse.
+    (function () {
+
+      const elementos = document.querySelectorAll('.reveal');
+
+      if (
+        !('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return;
+      }
+
+      document.documentElement.classList.add('js');
+
+      const observer = new IntersectionObserver(
+        function (entradas, observador) {
+
+          entradas.forEach(function (entrada) {
+
+            if (entrada.isIntersecting) {
+
+              entrada.target.classList.add('visible');
+
+              observador.unobserve(entrada.target);
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.08,
+          rootMargin: '0px 0px -25px 0px'
+        }
+      );
+
+      elementos.forEach(function (elemento) {
+        observer.observe(elemento);
+      });
+
+    })();
+
+  </script>
+
 </body>
+
 </html>
