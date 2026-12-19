@@ -1,1535 +1,807 @@
-
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Bruno González · Desarrollador en formación</title>
-
-  <meta name="description"
-    content="Estudiante de la Tecnicatura Universitaria en Programación (UTN). Desarrollo web, backend y aplicaciones que resuelven problemas reales.">
-
-  <style>
-    /* =====================================================
-       VARIABLES Y TEMAS · PALETA MONOCROMÁTICA
-    ===================================================== */
-
-    :root {
-      color-scheme: light;
-
-      --bg: #f4f4f5;
-      --bg-glow: rgba(82, 82, 91, .09);
-
-      --ink: #18181b;
-      --muted: #52525b;
-
-      --accent: #27272a;
-      --accent-ink: #ffffff;
-
-      --panel: rgba(255, 255, 255, .88);
-      --panel-inner: rgba(255, 255, 255, .96);
-
-      --line: rgba(255, 255, 255, .95);
-      --edge: rgba(24, 24, 27, .07);
-
-      --galaxy-blue: rgba(161, 161, 170, .13);
-      --galaxy-purple: rgba(113, 113, 122, .09);
-      --galaxy-cyan: rgba(212, 212, 216, .2);
-
-      --icon-filter: grayscale(1) brightness(0);
-      --button-icon-filter: grayscale(1) brightness(0) invert(1);
-      --ghost-icon-filter: grayscale(1) brightness(0);
-
-      --avatar-status: #a7e8c1;
-
-      --font: system-ui, -apple-system, "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, sans-serif;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-
-        --bg: #09090b;
-        --bg-glow: rgba(212, 212, 216, .08);
-
-        --ink: #fafafa;
-        --muted: #a1a1aa;
-
-        --accent: #e4e4e7;
-        --accent-ink: #18181b;
-
-        --panel: rgba(255, 255, 255, .055);
-        --panel-inner: rgba(255, 255, 255, .075);
-
-        --line: rgba(255, 255, 255, .12);
-        --edge: rgba(255, 255, 255, .07);
-
-        --galaxy-blue: rgba(212, 212, 216, .09);
-        --galaxy-purple: rgba(161, 161, 170, .07);
-        --galaxy-cyan: rgba(244, 244, 245, .055);
-
-        --icon-filter: grayscale(1) brightness(0) invert(1);
-        --button-icon-filter: grayscale(1) brightness(0);
-        --ghost-icon-filter: grayscale(1) brightness(0) invert(1);
-
-        --avatar-status: #a3e6bd;
-      }
-    }
-
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-
-      --bg: #09090b;
-      --bg-glow: rgba(212, 212, 216, .08);
-
-      --ink: #fafafa;
-      --muted: #a1a1aa;
-
-      --accent: #e4e4e7;
-      --accent-ink: #18181b;
-
-      --panel: rgba(255, 255, 255, .055);
-      --panel-inner: rgba(255, 255, 255, .075);
-
-      --line: rgba(255, 255, 255, .12);
-      --edge: rgba(255, 255, 255, .07);
-
-      --galaxy-blue: rgba(212, 212, 216, .09);
-      --galaxy-purple: rgba(161, 161, 170, .07);
-      --galaxy-cyan: rgba(244, 244, 245, .055);
-
-      --icon-filter: grayscale(1) brightness(0) invert(1);
-      --button-icon-filter: grayscale(1) brightness(0);
-      --ghost-icon-filter: grayscale(1) brightness(0) invert(1);
-
-      --avatar-status: #a3e6bd;
-    }
-
-    /* =====================================================
-       RESET Y BASE
-    ===================================================== */
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      min-height: 100%;
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      scroll-behavior: smooth;
-      overflow-x: clip;
-    }
-
-    body {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100dvh;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      outline: 0;
-
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 1.0625rem;
-      line-height: 1.65;
-
-      -webkit-font-smoothing: antialiased;
-      background-color: var(--bg);
-      overflow-x: clip;
-
-      background-image:
-        radial-gradient(ellipse at 15% 15%,
-          var(--galaxy-blue),
-          transparent 38%),
-        radial-gradient(ellipse at 85% 35%,
-          var(--galaxy-purple),
-          transparent 35%),
-        radial-gradient(ellipse at 50% 90%,
-          var(--galaxy-cyan),
-          transparent 40%),
-        radial-gradient(70rem 36rem at 50% -8rem,
-          var(--bg-glow),
-          transparent 70%);
-    }
-
-    /* =====================================================
-       FONDO GALÁCTICO
-    ===================================================== */
-
-    body::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-
-      background-image:
-        radial-gradient(1.5px 1.5px at 10% 20%, rgba(63, 63, 70, .65) 50%, transparent 100%),
-        radial-gradient(1px 1px at 30% 65%, rgba(63, 63, 70, .55) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 50% 35%, rgba(63, 63, 70, .6) 50%, transparent 100%),
-        radial-gradient(1px 1px at 75% 80%, rgba(63, 63, 70, .5) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 90% 15%, rgba(63, 63, 70, .6) 50%, transparent 100%);
-
-      background-size: 450px 450px;
-      opacity: .16;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) body::before {
-        opacity: .32;
-
-        background-image:
-          radial-gradient(1.5px 1.5px at 10% 20%, rgba(255, 255, 255, .75) 50%, transparent 100%),
-          radial-gradient(1px 1px at 30% 65%, rgba(255, 255, 255, .65) 50%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 50% 35%, rgba(255, 255, 255, .7) 50%, transparent 100%),
-          radial-gradient(1px 1px at 75% 80%, rgba(255, 255, 255, .6) 50%, transparent 100%),
-          radial-gradient(1.5px 1.5px at 90% 15%, rgba(255, 255, 255, .7) 50%, transparent 100%);
-      }
-    }
-
-    :root[data-theme="dark"] body::before {
-      opacity: .32;
-
-      background-image:
-        radial-gradient(1.5px 1.5px at 10% 20%, rgba(255, 255, 255, .75) 50%, transparent 100%),
-        radial-gradient(1px 1px at 30% 65%, rgba(255, 255, 255, .65) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 50% 35%, rgba(255, 255, 255, .7) 50%, transparent 100%),
-        radial-gradient(1px 1px at 75% 80%, rgba(255, 255, 255, .6) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 90% 15%, rgba(255, 255, 255, .7) 50%, transparent 100%);
-    }
-
-    /* =====================================================
-       CONTENEDOR PRINCIPAL
-    ===================================================== */
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-
-      width: min(1100px, calc(100% - 3rem));
-      margin-inline: auto;
-      padding-top: .75rem;
-    }
-
-    /* =====================================================
-       ACCESIBILIDAD Y BASE
-    ===================================================== */
-
-    a {
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 10px;
-    }
-
-    h1,
-    h2,
-    h3 {
-      letter-spacing: -.02em;
-    }
-
-    /* =====================================================
-       ICONOS LOCALES MONOCROMÁTICOS
-    ===================================================== */
-
-    .icon-svg,
-    .heading-icon,
-    .project .icon img,
-    .others .ico img,
-    .theme img {
-      filter: var(--icon-filter);
-    }
-
-    .icon-svg {
-      display: inline-block;
-      width: 1.25rem;
-      height: 1.25rem;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-
-    .heading-icon {
-      width: 1.4rem;
-      height: 1.4rem;
-      vertical-align: -3px;
-      margin-right: .35rem;
-    }
-
-    .project .icon img {
-      width: 2rem;
-      height: 2rem;
-      object-fit: contain;
-    }
-
-    .project .icon .tennis-icon {
-      width: 2.3rem;
-      height: 2.3rem;
-    }
-
-    .others .ico img {
-      width: 1.45rem;
-      height: 1.45rem;
-      object-fit: contain;
-    }
-
-    .btn .icon-svg {
-      width: 1.05rem;
-      height: 1.05rem;
-      margin-right: .45rem;
-      filter: var(--button-icon-filter);
-    }
-
-    .btn.ghost .icon-svg {
-      filter: var(--ghost-icon-filter);
-    }
-
-    /* =====================================================
-       PANEL
-    ===================================================== */
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      box-shadow: 0 1px 0 var(--edge);
-    }
-
-    /* =====================================================
-       HEADER
-    ===================================================== */
-
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0;
-      padding: .5rem .6rem .5rem 1.4rem;
-      border-radius: 999px;
-    }
-
-    .top nav {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .top nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 500;
-      font-size: .95rem;
-      transition: color .2s;
-    }
-
-    .top nav a:hover {
-      color: var(--ink);
-    }
-
-    .theme {
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      background: var(--panel-inner);
-      color: var(--ink);
-      width: 2.4rem;
-      height: 2.4rem;
-      border-radius: 50%;
-      cursor: pointer;
-      transition: background .2s, transform .2s;
-    }
-
-    .theme:hover {
-      background: var(--panel);
-      transform: rotate(12deg);
-    }
-
-    .theme img {
-      width: 1.15rem;
-      height: 1.15rem;
-      object-fit: contain;
-    }
-
-    /* =====================================================
-       HERO
-    ===================================================== */
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 2.5rem;
-      align-items: center;
-      margin-top: 1.25rem;
-      padding: clamp(1.75rem, 5vw, 3.5rem);
-      border-radius: 2rem;
-    }
-
-    .hero h1 {
-      font-weight: 800;
-      line-height: 1.05;
-      font-size: clamp(2.3rem, 6.5vw, 4.2rem);
-      margin: 0 0 1rem;
-    }
-
-    .role {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-
-      font-weight: 500;
-      font-size: 1.2rem;
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-    }
-
-    .role .icon-svg {
-      flex: 0 0 auto;
-    }
-
-    .bio {
-      max-width: 38rem;
-      margin: 0 0 .9rem;
-      color: var(--muted);
-    }
-
-    .bio strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .75rem;
-      margin-top: 1.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: 600;
-      padding: .75rem 1.3rem;
-      border-radius: 999px;
-      color: var(--accent-ink);
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      transition:
-        opacity .2s,
-        transform .2s,
-        background-color .2s,
-        border-color .2s;
-    }
-
-    .btn:hover {
-      opacity: .88;
-      transform: translateY(-2px);
-    }
-
-    .btn.ghost {
-      color: var(--ink);
-      background: var(--panel-inner);
-      border-color: var(--line);
-    }
-
-    .btn.ghost:hover {
-      background: var(--panel);
-      border-color: var(--muted);
-    }
-
-    /* =====================================================
-       FOTO DE PERFIL E INDICADOR DE ESTADO
-    ===================================================== */
-
-    .avatar {
-      position: relative;
-      width: clamp(9rem, 22vw, 14rem);
-      aspect-ratio: 1;
-      isolation: isolate;
-    }
-
-    .avatar img,
-    .avatar .fallback {
-      width: 100%;
-      height: 100%;
-      border-radius: 32%;
-      object-fit: cover;
-      display: block;
-      border: 4px solid var(--line);
-    }
-
-    .avatar img {
-      position: relative;
-      z-index: 1;
-    }
-
-    .avatar .fallback {
-      display: none;
-      place-items: center;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 800;
-      font-size: 3.5rem;
-    }
-
-    /* Indicador de estado: tamaño y distribución personalizados */
-
-    .avatar::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-
-      right: -.4rem;
-      bottom: .6rem;
-
-      width: 2.2rem;
-      height: 2.2rem;
-
-      border-radius: 50%;
-      border: 3px solid var(--line);
-
-      background: linear-gradient(
-        145deg,
-        #d1fae5 0%,
-        var(--avatar-status) 55%,
-        #86d6a8 100%
-      );
-
-      box-shadow:
-        0 2px 8px rgba(74, 160, 112, .25),
-        inset 0 1px 2px rgba(255, 255, 255, .7);
-    }
-
-    /* =====================================================
-       SECCIONES
-    ===================================================== */
-
-    section {
-      margin-top: 1.25rem;
-      padding: clamp(1.5rem, 4vw, 2.5rem);
-      border-radius: 1.75rem;
-      content-visibility: auto;
-      contain-intrinsic-size: auto 30rem;
-    }
-
-    h2 {
-      font-weight: 700;
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
-      margin: 0 0 .5rem;
-      line-height: 1.15;
-    }
-
-    .lead {
-      color: var(--muted);
-      margin: 0 0 1.75rem;
-      max-width: 36rem;
-    }
-
-    /* =====================================================
-       TECNOLOGÍAS
-    ===================================================== */
-
-    .stack {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-      gap: 1.5rem;
-    }
-
-    .stack h3 {
-      font-size: 1.1rem;
-      margin: 0 0 .75rem;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-
-    .chips li {
-      padding: .3rem .85rem;
-      border-radius: 999px;
-      font-size: .92rem;
-      font-weight: 500;
-      background: var(--panel-inner);
-      border: 1px solid var(--line);
-      color: var(--ink);
-    }
-
-    /* =====================================================
-       PROYECTOS DESTACADOS
-    ===================================================== */
-
-    .projects {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .project {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 1.25rem;
-      align-items: center;
-      padding: 1.4rem;
-      border-radius: 1.4rem;
-      background: var(--panel-inner);
-      border: 1px solid var(--line);
-      min-width: 0;
-      transition:
-        border-color .2s,
-        background-color .2s;
-    }
-
-    .project .icon {
-      font-size: 2.1rem;
-      width: 3.8rem;
-      height: 3.8rem;
-      display: grid;
-      place-items: center;
-      border-radius: 1.1rem;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--accent);
-    }
-
-    .project h3 {
-      font-size: 1.3rem;
-      margin: 0 0 .25rem;
-    }
-
-    .project p {
-      margin: 0 0 .75rem;
-      color: var(--muted);
-      max-width: 40rem;
-    }
-
-    .project.main {
-      border: 2px solid var(--accent);
-    }
-
-    /* =====================================================
-       OTROS PROYECTOS
-    ===================================================== */
-
-    .others-scroll {
-      max-height: clamp(18rem, 55vh, 24rem);
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: .25rem .45rem .25rem .25rem;
-      scrollbar-gutter: stable;
-      overscroll-behavior: contain;
-      scrollbar-width: thin;
-      scrollbar-color: var(--accent) transparent;
-    }
-
-    .others {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      grid-auto-rows: 7.25rem;
-      gap: .75rem;
-    }
-
-    .others li {
-      min-width: 0;
-    }
-
-    .others a {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      width: 100%;
-      height: 100%;
-      padding: .9rem 1rem;
-      border-radius: 1.1rem;
-      background: var(--panel-inner);
-      border: 1px solid var(--line);
-      color: inherit;
-      text-decoration: none;
-      transition:
-        transform .2s,
-        border-color .2s,
-        background-color .2s;
-    }
-
-    .others a:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: var(--panel);
-    }
-
-    .others a:focus-visible {
-      outline-offset: -3px;
-    }
-
-    .others .ico {
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-    }
-
-    .others a>div {
-      min-width: 0;
-    }
-
-    .others b {
-      display: -webkit-box;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      font-weight: 600;
-    }
-
-    .others span {
-      display: -webkit-box;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    .others-scroll::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    .others-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .others-scroll::-webkit-scrollbar-thumb {
-      background: color-mix(in srgb, var(--muted) 45%, transparent);
-      border: 2px solid transparent;
-      border-radius: 999px;
-      background-clip: padding-box;
-    }
-
-    .others-scroll::-webkit-scrollbar-thumb:hover {
-      background: var(--accent);
-      border: 2px solid transparent;
-      background-clip: padding-box;
-    }
-
-    /* =====================================================
-       CONTACTO Y FOOTER
-    ===================================================== */
-
-    .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .75rem;
-      width: 100%;
-      min-width: 0;
-    }
-
-    .contact .btn {
-      min-width: 0;
-      max-width: 100%;
-      gap: .45rem;
-    }
-
-    .contact .btn .icon-svg {
-      margin-right: 0;
-    }
-
-    .contact .btn span {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 0 3rem;
-      color: var(--muted);
-    }
-
-    /* =====================================================
-       ANIMACIONES AL DESPLAZARSE
-    ===================================================== */
-
-    .reveal {
-      opacity: 1;
-    }
-
-    .js .reveal {
-      opacity: 0;
-      transition: opacity .35s ease;
-      transition-delay: var(--reveal-delay, 0ms);
-    }
-
-    .js .reveal.visible {
-      opacity: 1;
-    }
-
-    .projects .project:nth-child(2) {
-      --reveal-delay: 50ms;
-    }
-
-    .projects .project:nth-child(3) {
-      --reveal-delay: 100ms;
-    }
-
-    .others li:nth-child(2) {
-      --reveal-delay: 30ms;
-    }
-
-    .others li:nth-child(3) {
-      --reveal-delay: 60ms;
-    }
-
-    .others li:nth-child(4) {
-      --reveal-delay: 90ms;
-    }
-
-    .others li:nth-child(5) {
-      --reveal-delay: 120ms;
-    }
-
-    .others li:nth-child(6) {
-      --reveal-delay: 150ms;
-    }
-
-    .others li:nth-child(7) {
-      --reveal-delay: 180ms;
-    }
-
-    .others li:nth-child(8) {
-      --reveal-delay: 210ms;
-    }
-
-    /* =====================================================
-       RESPONSIVE
-    ===================================================== */
-
-    @media (max-width: 900px) {
-      .wrap {
-        width: min(100% - 2rem, 760px);
-      }
-
-      .hero {
-        gap: 1.75rem;
-      }
-
-      .project {
-        grid-template-columns: auto minmax(0, 1fr);
-      }
-
-      .project .btn {
-        grid-column: 2;
-        justify-self: start;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .wrap {
-        width: calc(100% - 2rem);
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 1.5rem;
-      }
-
-      .avatar {
-        order: -1;
-      }
-
-      .project {
-        grid-template-columns: 1fr;
-      }
-
-      .project .btn {
-        grid-column: auto;
-        justify-self: start;
-      }
-
-      .project .icon {
-        width: 3.2rem;
-        height: 3.2rem;
-      }
-
-      .top {
-        padding-left: 1rem;
-      }
-
-      .top nav {
-        gap: .9rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .wrap {
-        width: calc(100% - 1.25rem);
-      }
-
-      .top {
-        border-radius: 1.25rem;
-        gap: .5rem;
-      }
-
-      .top nav {
-        gap: .65rem;
-      }
-
-      .top nav a {
-        font-size: .85rem;
-      }
-
-      .hero {
-        padding: 1.5rem;
-        border-radius: 1.5rem;
-      }
-
-      section {
-        padding: 1.25rem;
-        border-radius: 1.4rem;
-      }
-
-      .contact {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .contact .btn {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        white-space: normal;
-        text-align: center;
-        overflow-wrap: anywhere;
-        border-radius: 1rem;
-      }
-
-      .contact .btn span {
-        flex: 0 1 auto;
-        min-width: 0;
-        max-width: 100%;
-        overflow-wrap: anywhere;
-        word-break: break-word;
-      }
-
-      .contact .btn .icon-svg {
-        flex-shrink: 0;
-      }
-
-      .others {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* =====================================================
-       REDUCCIÓN DE MOVIMIENTO
-    ===================================================== */
-
-    @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
-      }
-
-      .js .reveal {
-        opacity: 1;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10130f">
+<title>Bruno González · Desarrollador en formación</title>
+<meta name="description" content="Portfolio de Bruno González, estudiante de la Tecnicatura Universitaria en Programación (UTN). Desarrollo web, backend y aplicaciones prácticas.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f0c;
+    --bg-soft: #121811;
+    --surface: rgba(27, 34, 26, .92);
+    --surface-2: #20291f;
+    --ink: #f0f1e9;
+    --muted: #c4ccbb;
+    --line: rgba(225, 237, 215, .19);
+    --accent: #c4e28b;
+    --accent-ink: #172012;
+    --glow: rgba(174, 211, 119, .12);
+    --shadow: 0 24px 70px rgba(0,0,0,.22);
+    --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f1f3ec;
+    --bg-soft: #e8ede2;
+    --surface: rgba(255,255,255,.92);
+    --surface-2: #fff;
+    --ink: #20291e;
+    --muted: #4b5745;
+    --line: rgba(32, 49, 28, .2);
+    --accent: #527c3e;
+    --accent-ink: #fff;
+    --glow: rgba(112, 154, 79, .15);
+    --shadow: 0 24px 70px rgba(45, 62, 36, .09);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; background: var(--bg); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--font);
+    line-height: 1.7; font-size: 16px; overflow-x: hidden;
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+  ::selection { color: var(--accent-ink); background: var(--accent); }
+  /* Gradiente de fondo tramado mediante dithering Bayer 4x4. */
+  .dither-canvas {
+    position:fixed; inset:0; z-index:0; width:100%; height:100%;
+    pointer-events:none; opacity:.46;
+  }
+  :root[data-theme="light"] .dither-canvas { opacity:.24; }
+  .shell { position:relative; z-index:1; }
+  .progress { position: fixed; z-index: 50; inset: 0 0 auto; height: 3px; background: transparent; }
+  .progress span { display:block; height:100%; width:0; background:var(--accent); transform-origin:left; }
+  .shell { width: min(1160px, calc(100% - 48px)); margin-inline:auto; }
+  .topbar {
+    position: sticky; z-index: 30; top: 14px; margin-top: 14px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding: 10px 12px 10px 20px; border:1px solid var(--line); border-radius:999px;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  .brand { display:flex; align-items:center; gap:10px; font-size:.78rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; white-space:nowrap; }
+  .brand-mark { width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px var(--accent); }
+  nav { display:flex; align-items:center; justify-content:center; gap:clamp(12px, 2.2vw, 26px); min-width:0; }
+  nav a { text-decoration:none; color:var(--muted); font-size:.92rem; font-weight:700; white-space:nowrap; transition:color .2s; }
+  nav a:hover, nav a.active { color:var(--ink); }
+  .theme-button {
+    display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px;
+    border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line)); border-radius:50%; color:var(--ink);
+    background:var(--surface-2); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 7%,transparent);
+    cursor:pointer; transition:transform .25s,border-color .25s,background .25s,box-shadow .25s;
+  }
+  .theme-button:hover { transform:rotate(12deg); border-color:var(--accent); box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent),0 0 18px var(--glow); }
+  .theme-button:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+  .theme-button img { display:block; width:19px; height:19px; object-fit:contain; }
+  main { padding-bottom: 0; }
+  #contacto { padding-bottom:12px; }
+  .hero {
+    min-height:min(760px, calc(100svh - 100px)); display:grid;
+    grid-template-columns:minmax(0, 1.2fr) minmax(280px, .8fr);
+    align-items:center; gap:clamp(36px, 7vw, 100px); padding:clamp(8px, 1.5vw, 20px) 0 clamp(88px, 10vw, 110px);
+    position:relative;
+  }
+  .hero-copy { position:relative; z-index:2; }
+  .eyebrow {
+    display:inline-flex; align-items:center; gap:10px; color:var(--accent);
+    font-size:.78rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase;
+  }
+  .eyebrow::before { content:""; width:26px; height:1px; background:currentColor; }
+  h1 {
+    margin:18px 0 16px; max-width:780px; font-size:clamp(3.4rem, 7.2vw, 6.4rem);
+    line-height:.91; letter-spacing:-.085em; font-weight:800;
+  }
+  h1 .outline { color:transparent; -webkit-text-stroke:1.8px color-mix(in srgb, var(--ink) 78%, transparent); }
+  .hero-role { margin:0 0 22px; color:var(--ink); font-size:clamp(1.08rem, 2vw, 1.3rem); font-weight:650; }
+  .hero-description { max-width:610px; color:var(--muted); margin:0; font-size:1.08rem; }
+  .hero-description strong { color:var(--ink); font-weight:650; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+  .button {
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px;
+    padding:0 21px; border:1px solid var(--accent); border-radius:999px;
+    background:var(--accent); color:var(--accent-ink); text-decoration:none;
+    font-size:.9rem; font-weight:750; transition:transform .22s, box-shadow .22s, background .22s;
+  }
+  .button:hover { transform:translateY(-3px); box-shadow:0 10px 30px var(--glow); }
+  .button.secondary { background:transparent; color:var(--ink); border-color:var(--line); }
+  .button img { width:16px; height:16px; object-fit:contain; }
+  /* Tema oscuro: los botones principales tienen fondo verde claro, así que los iconos
+     (también verde claro) se oscurecen para que contrasten. Aplica a «Explorar proyectos» y al GitHub de Contacto. */
+  :root[data-theme="dark"] .button:not(.secondary) img { filter:brightness(0) opacity(.82); }
+  .hero-art { min-height:390px; display:grid; place-items:center; position:relative; perspective:900px; }
+  .orbit {
+    position:absolute; width:min(34vw, 420px); aspect-ratio:1; border:1px solid var(--line);
+    border-radius:50%; transform:rotate(-24deg) scaleY(.72);
+  }
+  .orbit::before,.orbit::after { content:""; position:absolute; inset:12%; border:1px dashed var(--line); border-radius:50%; }
+  .orbit::after { inset:27%; border-style:solid; opacity:.6; }
+  .portrait-card {
+    position:relative; z-index:1; width:clamp(220px, 25vw, 310px); aspect-ratio: .83;
+    padding:12px; border:1px solid var(--line); border-radius:46% 46% 30px 30px;
+    background:linear-gradient(145deg, var(--surface-2), var(--surface));
+    box-shadow:var(--shadow); transform:rotate(5deg); overflow:hidden;
+  }
+  .portrait-card img { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+  .portrait-fallback { display:none; width:100%; height:100%; place-items:center; border-radius:inherit; background:var(--surface-2); color:var(--accent); font-size:5rem; font-weight:850; }
+  .portrait-tag {
+    position:absolute; z-index:2; right:-2px; bottom:12%; padding:10px 15px;
+    border:1px solid var(--line); border-radius:999px; background:var(--surface-2);
+    color:var(--ink); font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .hero-index { position:absolute; bottom:36px; left:0; color:var(--muted); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; }
+  .hero-index b { color:var(--accent); font-weight:800; }
+  /* Legibilidad: un halo del color del fondo separa el texto suelto de los píxeles animados. */
+  .hero-copy h1, .hero-role, .hero-description, .eyebrow, .hero-index, h2, .section-kicker, .section-lead, footer {
+    text-shadow:0 0 14px var(--bg), 0 0 6px var(--bg), 0 0 2px var(--bg);
+  }
+  .section { padding:clamp(48px, 6vw, 72px) 0; border-top:1px solid var(--line); position:relative; }
+  .section-head { display:grid; grid-template-columns: minmax(0, .8fr) minmax(250px, .7fr); align-items:end; gap:30px; margin-bottom:42px; }
+  .section-kicker { color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+  h2 { margin:12px 0 0; font-size:clamp(2.5rem, 5.5vw, 5rem); line-height:.95; letter-spacing:-.075em; }
+  .section-lead { max-width:430px; justify-self:end; margin:0; color:var(--muted); }
+  .tech-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .tech-card {
+    min-height:220px; padding:26px; border:1px solid var(--line); border-radius:22px;
+    background:var(--surface); position:relative; overflow:hidden; transition:transform .25s, border-color .25s;
+  }
+  .tech-card::after { content:""; position:absolute; width:130px; height:130px; right:-55px; bottom:-65px; border:1px solid var(--line); border-radius:50%; box-shadow:0 0 0 16px color-mix(in srgb, var(--line) 30%, transparent), 0 0 0 32px color-mix(in srgb, var(--line) 18%, transparent); }
+  .tech-card:hover { transform:translateY(-5px); border-color:var(--accent); }
+  .tech-number { color:var(--accent); font-size:.78rem; letter-spacing:.16em; font-weight:800; }
+  .tech-card h3 { margin:24px 0 16px; font-size:1.2rem; letter-spacing:-.03em; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0; list-style:none; position:relative; z-index:1; }
+  .chips li { padding:6px 11px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); color:var(--muted); font-size:.84rem; font-weight:650; }
+  .projects { display:grid; gap:18px; }
+  .project {
+    display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:24px; align-items:center;
+    min-height:210px; padding:clamp(22px, 4vw, 38px); border:1px solid var(--line);
+    border-radius:28px; background:var(--surface); position:relative; overflow:hidden;
+    transform-style:preserve-3d; transition:border-color .25s, background .25s;
+  }
+  .project::before {
+    content:attr(data-number); position:absolute; right:18px; top:-40px; z-index:0;
+    color:color-mix(in srgb, var(--muted) 9%, transparent); font-size:clamp(8rem, 18vw, 15rem);
+    line-height:1; letter-spacing:-.1em; font-weight:900; pointer-events:none;
+  }
+  .project:hover { border-color:var(--accent); }
+  .project.featured { border-color:color-mix(in srgb, var(--accent) 65%, var(--line)); background:linear-gradient(110deg, var(--surface), color-mix(in srgb, var(--accent) 8%, var(--surface))); }
+  .project-symbol { width:64px; height:64px; display:grid; place-items:center; border:1px solid var(--line); border-radius:20px; color:var(--accent); background:var(--surface-2); position:relative; z-index:1; }
+  .project-symbol img { width:30px; height:30px; object-fit:contain; }
+  .project-body { min-width:0; position:relative; z-index:1; }
+  .project-type { color:var(--accent); font-size:.76rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+  .project h3 { margin:6px 0 8px; font-size:clamp(1.25rem, 2.3vw, 1.8rem); letter-spacing:-.045em; }
+  .project p { max-width:620px; margin:0 0 16px; color:var(--muted); font-size:.98rem; }
+  .project .button { position:relative; z-index:1; white-space:nowrap; }
+  .others-wrap { background:transparent; }
+  .others { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; list-style:none; padding:0; margin:0; }
+  .others li { min-width:0; height:100%; }
+
+  /* Entradas angulares inspiradas en la prueba Objects in motion.
+     Cada tarjeta llega desde una esquina y se acomoda en su posición al entrar en pantalla. */
+  .others li.reveal.from-left {
+    opacity:0;
+    transform:perspective(1100px) translate3d(-105px,72px,0) rotateX(13deg) rotateY(24deg) rotateZ(-9deg) scale(.82);
+    transform-origin: left center;
+    transition:opacity .85s ease,transform 1.05s cubic-bezier(.16,.78,.2,1);
+    will-change:transform,opacity;
+  }
+  .others li.reveal.from-right {
+    opacity:0;
+    transform:perspective(1100px) translate3d(105px,72px,0) rotateX(13deg) rotateY(-24deg) rotateZ(9deg) scale(.82);
+    transform-origin:right center;
+    transition:opacity .85s ease,transform 1.05s cubic-bezier(.16,.78,.2,1);
+    will-change:transform,opacity;
+  }
+  .others li.reveal.is-visible {
+    opacity:1;
+    transform:perspective(1100px) translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1);
+  }
+  .others li:nth-child(4n + 2) { transition-delay:.08s; }
+  .others li:nth-child(4n + 3) { transition-delay:.14s; }
+  .others li:nth-child(4n + 4) { transition-delay:.2s; }
+  .other-card {
+    height:100%; min-height:260px; display:flex; flex-direction:column; gap:15px;
+    padding:clamp(20px,3vw,28px); border:1px solid var(--line); border-radius:24px;
+    background:var(--surface); position:relative; overflow:hidden;
+    transition:transform .3s ease,border-color .3s ease,background .3s ease;
+  }
+  .other-card:hover { transform:translateY(-5px); border-color:color-mix(in srgb,var(--accent) 65%,var(--line)); }
+  .other-card__head { display:flex; align-items:center; gap:14px; min-width:0; }
+  .other-icon { flex:0 0 42px; width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--line); border-radius:14px; color:var(--accent); background:var(--surface-2); }
+  .other-icon img { width:20px; height:20px; object-fit:contain; }
+  .other-card__title { min-width:0; }
+  .other-card__title b { display:block; font-size:1rem; line-height:1.25; }
+  .other-card__title small { display:block; margin-top:5px; color:var(--muted); font-size:.82rem; line-height:1.45; }
+  .other-card__description { margin:0; color:var(--muted); font-size:.95rem; line-height:1.62; }
+  .learning-hint {
+    align-self:flex-start; display:inline-flex; align-items:center; gap:7px; margin-top:auto;
+    padding:5px 0; border:0; background:transparent; color:var(--accent); cursor:pointer;
+    font:700 .8rem/1.4 var(--font); letter-spacing:.015em; opacity:.95;
+    transition:opacity .2s ease, text-shadow .2s ease;
+  }
+  .learning-hint::before { content:"✧"; font-size:.95rem; }
+  .learning-hint:hover, .learning-hint:focus-visible { opacity:1; text-shadow:0 0 12px var(--glow); }
+  .learning-note {
+    position:absolute; z-index:8; left:18px; right:18px; bottom:58px;
+    margin:0; padding:15px 17px; border:1px solid color-mix(in srgb,var(--accent) 72%,transparent);
+    border-radius:16px; color:var(--ink); font-size:.88rem; line-height:1.55;
+    background:linear-gradient(125deg,color-mix(in srgb,var(--bg-soft) 94%,var(--accent)),color-mix(in srgb,var(--surface-2) 96%,var(--accent)));
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 13%,transparent),0 0 22px color-mix(in srgb,var(--accent) 19%,transparent),0 12px 34px rgba(0,0,0,.24),inset 0 0 18px color-mix(in srgb,var(--accent) 7%,transparent);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translateY(9px) scale(.98); transform-origin:bottom center;
+    transition:opacity .22s ease,transform .22s ease,visibility .22s;
+  }
+  .learning-note::after { content:""; position:absolute; left:25px; bottom:-7px; width:12px; height:12px; background:inherit; border-right:1px solid color-mix(in srgb,var(--accent) 72%,transparent); border-bottom:1px solid color-mix(in srgb,var(--accent) 72%,transparent); transform:rotate(45deg); }
+  .learning-note strong { display:block; margin-bottom:5px; color:var(--accent); font-size:.74rem; letter-spacing:.13em; text-transform:uppercase; }
+  .other-card:hover .learning-note, .other-card:focus-within .learning-note, .other-card.learning-open .learning-note {
+    opacity:1; visibility:visible; transform:translateY(0) scale(1);
+    animation:neonDrift 5.5s ease-in-out infinite,neonPulse 3.8s ease-in-out infinite alternate;
+  }
+  .other-card__link { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; margin-top:1px; color:var(--accent); font-size:.88rem; font-weight:750; text-decoration:none; }
+  .other-card__link:hover { text-decoration:underline; text-underline-offset:4px; }
+  @keyframes neonDrift { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+  @keyframes neonPulse { from { box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 8%,transparent),0 0 12px color-mix(in srgb,var(--accent) 10%,transparent),inset 0 0 12px color-mix(in srgb,var(--accent) 4%,transparent); } to { box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent),0 0 22px color-mix(in srgb,var(--accent) 20%,transparent),inset 0 0 18px color-mix(in srgb,var(--accent) 8%,transparent); } }
+  .edu-list { display:grid; gap:14px; list-style:none; padding:0; margin:0; }
+  .edu-item {
+    display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:22px; align-items:center;
+    padding:clamp(18px,3vw,28px); border:1px solid var(--line); border-radius:24px;
+    background:var(--surface); position:relative; overflow:hidden;
+    transition:transform .3s ease,border-color .3s ease;
+  }
+  .edu-item::after { content:""; position:absolute; width:150px; height:150px; right:-60px; bottom:-80px; border:1px solid var(--line); border-radius:50%; box-shadow:0 0 0 16px color-mix(in srgb,var(--line) 30%,transparent),0 0 0 32px color-mix(in srgb,var(--line) 18%,transparent); pointer-events:none; }
+  .edu-item:hover { transform:translateY(-4px); border-color:color-mix(in srgb,var(--accent) 65%,var(--line)); }
+  .edu-item.is-ongoing { border-color:color-mix(in srgb,var(--accent) 65%,var(--line)); background:linear-gradient(110deg,var(--surface),color-mix(in srgb,var(--accent) 8%,var(--surface))); }
+  .edu-icon { width:56px; height:56px; display:grid; place-items:center; border:1px solid var(--line); border-radius:18px; color:var(--accent); background:var(--surface-2); position:relative; z-index:1; }
+  .edu-icon img { width:26px; height:26px; object-fit:contain; }
+  .edu-body { min-width:0; position:relative; z-index:1; }
+  .edu-type { color:var(--accent); font-size:.76rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+  .edu-item h3 { margin:5px 0 6px; font-size:clamp(1.1rem,2vw,1.45rem); letter-spacing:-.04em; line-height:1.2; }
+  .edu-item p { margin:0; color:var(--muted); font-size:.95rem; line-height:1.6; }
+  .edu-status {
+    position:relative; z-index:1; display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+    padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface-2);
+    color:var(--muted); font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .edu-status img { width:14px; height:14px; object-fit:contain; }
+  .edu-status.is-ongoing { border-color:var(--accent); color:var(--accent); }
+  .edu-status .dot { width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); animation:eduPulse 2s ease-in-out infinite; }
+  @keyframes eduPulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.45; transform:scale(.7); } }
+  .contact-panel {
+    padding:clamp(28px, 6vw, 64px); border:1px solid var(--line); border-radius:30px;
+    background:linear-gradient(130deg, var(--surface), color-mix(in srgb, var(--accent) 9%, var(--surface)));
+    display:flex; justify-content:space-between; align-items:end; gap:30px; overflow:hidden; position:relative;
+  }
+  .contact-panel::after { content:""; position:absolute; width:280px; aspect-ratio:1; right:10%; top:-65%; border:1px solid var(--line); border-radius:50%; box-shadow:0 0 0 35px color-mix(in srgb, var(--line) 25%, transparent), 0 0 0 70px color-mix(in srgb, var(--line) 15%, transparent); pointer-events:none; }
+  .contact-panel h2 { max-width:600px; }
+  .contact-panel p { max-width:440px; color:var(--muted); }
+  .contact-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; position:relative; z-index:1; }
+  .contact-links .button { padding-inline:16px; font-size:.82rem; }
+  footer { padding:20px 0 36px; color:var(--muted); text-align:center; font-size:.84rem; letter-spacing:.04em; }
+
+  /* Scroll reveal: movimientos breves, con distintas direcciones según el elemento. */
+  .reveal { opacity:0; transform:translate3d(0, 34px, 0) rotateX(5deg); transition:opacity .75s ease, transform .85s cubic-bezier(.2,.75,.2,1); }
+  .reveal.from-left { transform:translate3d(-58px, 24px, 0) rotate(-2deg); }
+  .reveal.from-right { transform:translate3d(58px, 24px, 0) rotate(2deg); }
+  .reveal.from-tilt { transform:translate3d(0, 55px, 0) rotate(4deg) scale(.96); }
+  .reveal.is-visible { opacity:1; transform:translate3d(0,0,0) rotate(0) scale(1); }
+  .hero .reveal { opacity:1; transform:none; }
+  .hero .hero-copy > * { animation:heroIn .8s both; }
+  .hero .hero-copy > *:nth-child(1) { animation-delay:.08s; }
+  .hero .hero-copy > *:nth-child(2) { animation-delay:.18s; }
+  .hero .hero-copy > *:nth-child(3) { animation-delay:.28s; }
+  .hero .hero-copy > *:nth-child(4) { animation-delay:.38s; }
+  .hero .hero-copy > *:nth-child(5) { animation-delay:.48s; }
+  .hero-art { animation:artIn 1.1s .2s both cubic-bezier(.2,.75,.2,1); }
+  @keyframes heroIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes artIn { from { opacity:0; transform:translate3d(40px,20px,0) rotateY(-14deg); } to { opacity:1; transform:translate3d(0,0,0) rotateY(0); } }
+  @media (max-width:950px) {
+    .topbar { gap:14px; padding-left:16px; }
+    nav { gap:clamp(10px,1.8vw,18px); }
+    nav a { font-size:.8rem; }
+    .hero { grid-template-columns:1fr .65fr; gap:25px; }
+    .tech-grid { grid-template-columns:1fr 1fr; }
+    .project { grid-template-columns:60px minmax(0,1fr); }
+    .project .button { grid-column:2; justify-self:start; }
+    .project-symbol { width:56px; height:56px; }
+    .section-head { grid-template-columns:1fr; }
+    .section-lead { justify-self:start; }
+  }
+  @media (max-width:700px) {
+    html { scroll-padding-top:7.5rem; }
+    .shell { width:min(100% - 28px, 1160px); }
+    .topbar {
+      top:7px; margin-top:7px; padding:9px 10px 8px 13px; border-radius:20px;
+      display:grid; grid-template-columns:minmax(0,1fr) 40px; grid-template-rows:auto auto;
+      column-gap:10px; row-gap:7px; align-items:center;
+    }
+    .brand { grid-column:1; grid-row:1; font-size:.67rem; letter-spacing:.095em; }
+    .brand-mark { width:7px; height:7px; }
+    .theme-button { grid-column:2; grid-row:1; justify-self:end; width:38px; height:38px; flex-basis:38px; }
+    .theme-button img { width:18px; height:18px; }
+    nav { grid-column:1 / -1; grid-row:2; width:100%; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px solid var(--line); }
+    nav a { flex:1 1 auto; text-align:center; font-size:.8rem; padding:3px 2px; }
+    .hero { min-height:auto; grid-template-columns:1fr; padding:20px 0 70px; gap:28px; }
+    .hero-art { min-height:280px; grid-row:1; }
+    .portrait-card { width:205px; }
+    .orbit { width:260px; }
+    h1 { font-size:clamp(3.2rem, 15vw, 5.2rem); }
+    .hero-index { bottom:18px; font-size:.7rem; }
+    .section { padding:48px 0; }
+    .tech-grid { grid-template-columns:1fr; }
+    .tech-card { min-height:0; }
+    .project { grid-template-columns:1fr; gap:16px; }
+    .project .button { grid-column:1; }
+    .project::before { top:-10px; right:10px; }
+    .others { grid-template-columns:1fr; gap:14px; }
+    .others li.reveal.from-left { transform:perspective(900px) translate3d(-42px,48px,0) rotateY(12deg) rotateZ(-4deg) scale(.94); }
+    .others li.reveal.from-right { transform:perspective(900px) translate3d(42px,48px,0) rotateY(-12deg) rotateZ(4deg) scale(.94); }
+    .others li.reveal.is-visible { transform:perspective(900px) translate3d(0,0,0) rotateY(0) rotateZ(0) scale(1); }
+    .other-card { min-height:0; padding:20px; }
+    .contact-panel { align-items:start; flex-direction:column; }
+    .edu-item { grid-template-columns:48px minmax(0,1fr); gap:14px 16px; align-items:start; }
+    .edu-icon { width:48px; height:48px; border-radius:16px; }
+    .edu-icon img { width:22px; height:22px; }
+    .edu-status { grid-column:2; justify-self:start; }
+  }
+  @media (max-width:380px) {
+    .shell { width:calc(100% - 22px); }
+    .topbar { padding-inline:10px 8px; }
+    .brand { font-size:.59rem; letter-spacing:.075em; }
+    nav { gap:3px; }
+    nav a { font-size:.72rem; }
+    .theme-button { width:36px; height:36px; flex-basis:36px; }
+    .other-card { padding:17px; }
+    .edu-item { padding:17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dither-canvas { opacity:.78; }
+    *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    .reveal { opacity:1; transform:none; }
+    .edu-status .dot { animation:none; }
+    .learning-note { animation:none !important; transition:none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .others li.reveal { transition:none!important; transform:none!important; opacity:1!important; }
+  }
+</style>
 </head>
-
 <body>
+<canvas class="dither-canvas" id="ditherBackground" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Volver al inicio"><span class="brand-mark"></span> Bruno González</a>
+    <nav aria-label="Secciones principales">
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="theme-button" id="themeButton" type="button" aria-label="Cambiar tema de visualización" title="Cambiar tema de visualización">
+      <img id="themeIcon" src="./assets/icons/luna.png" width="19" height="19" alt="" aria-hidden="true">
+    </button>
+  </header>
 
-  <div class="wrap">
-
-    <!-- HEADER -->
-
-    <header class="top panel">
-
-      <nav aria-label="Secciones">
-        <a href="#tecnologias">Tecnologías</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-      <button class="theme" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro"
-        title="Cambiar tema">
-
-        <img src="./assets/icons/sun-moon.svg" alt="" id="theme-icon">
-
-      </button>
-
-    </header>
-
-    <main>
-
-      <!-- HERO -->
-
-      <div class="hero panel reveal">
-
-        <div>
-
-          <h1>¡Hola! Soy Bruno González</h1>
-
-          <p class="role">
-            <img src="./assets/icons/code.svg" class="icon-svg" alt="">
-            Desarrollador en formación · Estudiante de Programación
-          </p>
-
-          <p class="bio">
-            Estudio la
-            <strong>Tecnicatura Universitaria en Programación</strong>
-            en la Universidad Tecnológica Nacional (UTN).
-          </p>
-
-          <p class="bio">
-            Me interesa el desarrollo de software, especialmente el
-            <strong>desarrollo web</strong>, la
-            <strong>programación backend</strong> y la creación de
-            aplicaciones que resuelvan problemas reales.
-          </p>
-
-          <p class="bio">
-            Me gusta aprender nuevas tecnologías, experimentar con
-            diferentes herramientas y llevar mis conocimientos a
-            proyectos prácticos.
-          </p>
-
-          <div class="actions">
-
-            <a class="btn" href="#proyectos">
-              <img src="./assets/icons/folder-open.svg" class="icon-svg" alt="">
-              Ver proyectos
-            </a>
-
-            <a class="btn ghost" href="https://github.com/brunoggd" target="_blank" rel="noopener noreferrer">
-
-              <img src="./assets/icons/github.svg" class="icon-svg" alt="">
-
-              Mi GitHub
-            </a>
-
-          </div>
-
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">Portfolio</span>
+        <h1>Hola, soy<br><span class="outline">Bruno</span><br>González.</h1>
+        <p class="hero-role">Desarrollador en formación · Estudiante de Programación</p>
+        <p class="hero-description">Estudio la <strong>Tecnicatura Universitaria en Programación</strong> en la UTN. Me interesa el desarrollo de software, especialmente el <strong>desarrollo web</strong>, el <strong>backend</strong> y la creación de aplicaciones que resuelvan problemas reales.</p>
+        <div class="actions">
+          <a class="button" href="#proyectos">Explorar proyectos<img src="./assets/icons/carpeta-abierta.png" alt="" aria-hidden="true"></a>
+          <a class="button secondary" href="https://github.com/brunoggd" target="_blank" rel="noopener noreferrer">GitHub<img src="./assets/icons/github.png" alt="" aria-hidden="true"></a>
         </div>
-
-        <div class="avatar">
-
-          <img src="https://github.com/brunoggd.png?size=320" width="224" height="224" decoding="async"
-            fetchpriority="high" alt="Foto de perfil de Bruno González"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-
-          <div class="fallback" aria-hidden="true">BG</div>
-
-        </div>
-
       </div>
+      <div class="hero-art" aria-label="Retrato de Bruno González">
+        <div class="orbit"></div>
+        <div class="portrait-card">
+          <img src="https://github.com/brunoggd.png?size=500" width="500" height="600" alt="Foto de perfil de Bruno González" fetchpriority="high" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+          <div class="portrait-fallback" aria-hidden="true">BG</div>
+        </div>
+        <span class="portrait-tag">Construyendo ideas</span>
+      </div>
+      <div class="hero-index"><b>01</b> / 05 &nbsp;·&nbsp; Deslizá para explorar ↓</div>
+    </section>
 
-      <!-- TECNOLOGÍAS -->
+    <section class="section" id="tecnologias">
+      <div class="section-head reveal">
+        <div><span class="section-kicker">01 / Herramientas</span><h2>Mi stack<br>de trabajo.</h2></div>
+        <p class="section-lead">Tecnologías y herramientas que fui incorporando a través de la formación y el desarrollo de proyectos prácticos.</p>
+      </div>
+      <div class="tech-grid">
+        <article class="tech-card reveal from-left">
+          <span class="tech-number">01 — LENGUAJES</span><h3>Lenguajes</h3>
+          <ul class="chips"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>HTML5</li><li>CSS3</li><li>SQL</li></ul>
+        </article>
+        <article class="tech-card reveal from-tilt">
+          <span class="tech-number">02 — DESARROLLO</span><h3>Frameworks y librerías</h3>
+          <ul class="chips"><li>Angular</li><li>RxJS</li><li>Node.js</li><li>Express</li><li>PyQt</li><li>Pygame</li></ul>
+        </article>
+        <article class="tech-card reveal from-right">
+          <span class="tech-number">03 — ECOSISTEMA</span><h3>Datos y herramientas</h3>
+          <ul class="chips"><li>MySQL</li><li>Git</li><li>GitHub</li><li>REST APIs</li></ul>
+        </article>
+      </div>
+    </section>
 
-      <section id="tecnologias" class="panel reveal">
+    <section class="section" id="proyectos">
+      <div class="section-head reveal">
+        <div><span class="section-kicker">02 / Trabajo seleccionado</span><h2>Proyectos<br>destacados.</h2></div>
+        <p class="section-lead">Una selección de aplicaciones donde llevo la teoría a la práctica, explorando distintas herramientas y resolviendo problemas concretos.</p>
+      </div>
+      <div class="projects">
+        <article class="project featured reveal from-left" data-number="01">
+          <div class="project-symbol" aria-hidden="true"><img src="./assets/icons/tenis.png" alt="" aria-hidden="true"></div>
+          <div class="project-body"><span class="project-type">Proyecto final · Full-stack</span><h3>Gestor de Torneos de Tenis</h3><p>Aplicación web para organizar y administrar torneos de tenis, con gestión de participantes, sorteos, partidos y resultados.</p><ul class="chips"><li>Angular</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>MySQL</li></ul></div>
+          <a class="button" href="https://github.com/brunoggd/proyecto-final-TUP-Bruno-Gonzalez" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+        </article>
+        <article class="project reveal from-right" data-number="02">
+          <div class="project-symbol" aria-hidden="true"><img src="./assets/icons/lista-tareas.png" alt="" aria-hidden="true"></div>
+          <div class="project-body"><span class="project-type">Aplicación de escritorio</span><h3>Gestor de Tareas</h3><p>Aplicación de escritorio para administrar tareas con prioridades, calendario, persistencia de datos y personalización de temas.</p><ul class="chips"><li>Python</li><li>PyQt</li><li>MySQL</li></ul></div>
+          <a class="button secondary" href="https://github.com/brunoggd/gestor-de-tareas-pyqt" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+        </article>
+        <article class="project reveal from-left" data-number="03">
+          <div class="project-symbol" aria-hidden="true"><img src="./assets/icons/carro-de-compras.png" alt="" aria-hidden="true"></div>
+          <div class="project-body"><span class="project-type">Aplicación web</span><h3>Mini Store</h3><p>Aplicación web hecha con Angular para explorar productos, buscar y navegar mediante paginación.</p><ul class="chips"><li>Angular</li><li>TypeScript</li><li>DummyJSON API</li></ul></div>
+          <a class="button secondary" href="https://github.com/brunoggd/mini-store-angular" target="_blank" rel="noopener noreferrer">Ver repositorio ↗</a>
+        </article>
+      </div>
+    </section>
 
-        <h2>
-          <img src="./assets/icons/wrench.svg" class="heading-icon" alt="">
-          Tecnologías y herramientas
-        </h2>
+    <section class="section" id="otros">
+      <div class="section-head reveal">
+        <div><span class="section-kicker">03 / Exploraciones</span><h2>Otros<br>proyectos.</h2></div>
+        <p class="section-lead">Otros desarrollos, prácticas y experimentos que forman parte de mi recorrido.</p>
+      </div>
+      <div class="others-wrap">
+        <ul class="others">
+          <li class="reveal from-left">
+            <article class="other-card">
+              <div class="other-card__head">
+                <span class="other-icon" aria-hidden="true"><img src="./assets/icons/libro.png" alt="" aria-hidden="true"></span>
+                <div class="other-card__title"><b>Buscador de libros</b><small>JavaScript · TypeScript · Web Components · Open Library API</small></div>
+              </div>
+              <p class="other-card__description">Aplicación web que permite buscar libros en Open Library. Está construida con Web Components reutilizables e incluye estados de carga, resultados y manejo de errores.</p>
+              <button class="learning-hint" type="button" aria-controls="learning-note-1" aria-expanded="false">Pasá el cursor o tocá para ver lo que aprendí</button>
+              <div class="learning-note" id="learning-note-1" role="tooltip"><strong>Lo que aprendí</strong>Practiqué la creación de componentes encapsulados y reutilizables, el consumo de una API externa y el control de los distintos estados de una petición.</div>
+              <a class="other-card__link" href="https://github.com/brunoggd/buscador-de-libros" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="reveal from-right">
+            <article class="other-card">
+              <div class="other-card__head">
+                <span class="other-icon" aria-hidden="true"><img src="./assets/icons/paleta.png" alt="" aria-hidden="true"></span>
+                <div class="other-card__title"><b>Editor de botones avanzado</b><small>JavaScript · CSS</small></div>
+              </div>
+              <p class="other-card__description">Herramienta web interactiva para crear y personalizar botones mediante distintas opciones de configuración y estilos visuales, con actualización en tiempo real.</p>
+              <button class="learning-hint" type="button" aria-controls="learning-note-2" aria-expanded="false">Pasá el cursor o tocá para ver lo que aprendí</button>
+              <div class="learning-note" id="learning-note-2" role="tooltip"><strong>Lo que aprendí</strong>Profundicé en la manipulación dinámica del DOM, el manejo de eventos y la modificación de estilos CSS desde JavaScript.</div>
+              <a class="other-card__link" href="https://github.com/brunoggd/editor-boton-avanzado" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="reveal from-left">
+            <article class="other-card">
+              <div class="other-card__head">
+                <span class="other-icon" aria-hidden="true"><img src="./assets/icons/papel-y-lapiz.png" alt="" aria-hidden="true"></span>
+                <div class="other-card__title"><b>Aplicación de notas</b><small>Angular · Beeceptor · API REST</small></div>
+              </div>
+              <p class="other-card__description">Aplicación web de gestión de notas desarrollada con Angular. Utiliza Beeceptor para simular una API REST y realizar operaciones sobre los datos mediante peticiones HTTP.</p>
+              <button class="learning-hint" type="button" aria-controls="learning-note-3" aria-expanded="false">Pasá el cursor o tocá para ver lo que aprendí</button>
+              <div class="learning-note" id="learning-note-3" role="tooltip"><strong>Lo que aprendí</strong>Me familiaricé con la arquitectura por componentes de Angular, la inyección de servicios y la separación entre la interfaz y la comunicación con una API.</div>
+              <a class="other-card__link" href="https://github.com/brunoggd/app-notas-angular" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="reveal from-right">
+            <article class="other-card">
+              <div class="other-card__head">
+                <span class="other-icon" aria-hidden="true"><img src="./assets/icons/escudo.png" alt="" aria-hidden="true"></span>
+                <div class="other-card__title"><b>Wiki de Boca Juniors</b><small>HTML · CSS · JavaScript · TheSportsDB</small></div>
+              </div>
+              <p class="other-card__description">Sitio web informativo dedicado a Boca Juniors que consulta información deportiva desde TheSportsDB y actualiza el contenido de forma dinámica.</p>
+              <button class="learning-hint" type="button" aria-controls="learning-note-4" aria-expanded="false">Pasá el cursor o tocá para ver lo que aprendí</button>
+              <div class="learning-note" id="learning-note-4" role="tooltip"><strong>Lo que aprendí</strong>Puse en práctica el consumo de una API REST con Fetch, el procesamiento de respuestas y la generación dinámica de contenido en la página.</div>
+              <a class="other-card__link" href="https://github.com/brunoggd/wiki-boca-juniors" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="reveal from-left">
+            <article class="other-card">
+              <div class="other-card__head">
+                <span class="other-icon" aria-hidden="true"><img src="./assets/icons/futbolista.png" alt="" aria-hidden="true"></span>
+                <div class="other-card__title"><b>Buscador de jugadores</b><small>HTML · CSS · JavaScript · TheSportsDB</small></div>
+              </div>
+              <p class="other-card__description">Aplicación que permite buscar futbolistas por nombre y consultar la información e imágenes disponibles a través de la API TheSportsDB.</p>
+              <button class="learning-hint" type="button" aria-controls="learning-note-5" aria-expanded="false">Pasá el cursor o tocá para ver lo que aprendí</button>
+              <div class="learning-note" id="learning-note-5" role="tooltip"><strong>Lo que aprendí</strong>Trabajé con búsquedas iniciadas por el usuario, peticiones HTTP, lectura de datos externos y representación de resultados en la interfaz.</div>
+              <a class="other-card__link" href="https://github.com/brunoggd/buscador-de-jugadores" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="reveal from-right">
+            <article class="other-card">
+              <div class="other-card__head">
+                <span class="other-icon" aria-hidden="true"><img src="./assets/icons/codigo.png" alt="" aria-hidden="true"></span>
+                <div class="other-card__title"><b>Ejercicios y prácticas de Python</b><small>Python · Pygame</small></div>
+              </div>
+              <p class="other-card__description">Colección de ejercicios, prácticas y pequeños proyectos que recorre desde lógica y algoritmos hasta manejo de datos, interfaces gráficas y experiencias con Pygame.</p>
+              <button class="learning-hint" type="button" aria-controls="learning-note-6" aria-expanded="false">Pasá el cursor o tocá para ver lo que aprendí</button>
+              <div class="learning-note" id="learning-note-6" role="tooltip"><strong>Lo que aprendí</strong>Fortalecí la resolución de problemas, el uso de condicionales y ciclos, las funciones, la modularización y la organización de programas independientes.</div>
+              <a class="other-card__link" href="https://github.com/brunoggd/ejercicios-y-practicas-python" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="reveal from-left">
+            <article class="other-card">
+              <div class="other-card__head">
+                <span class="other-icon" aria-hidden="true"><img src="./assets/icons/microfono.png" alt="" aria-hidden="true"></span>
+                <div class="other-card__title"><b>Wiki de YSY A</b><small>HTML5 · CSS3</small></div>
+              </div>
+              <p class="other-card__description">Página informativa dedicada a YSY A. Fue una de mis primeras prácticas web y se centra en organizar contenido y construir una presentación visual mediante HTML y CSS.</p>
+              <button class="learning-hint" type="button" aria-controls="learning-note-7" aria-expanded="false">Pasá el cursor o tocá para ver lo que aprendí</button>
+              <div class="learning-note" id="learning-note-7" role="tooltip"><strong>Lo que aprendí</strong>Consolidé las bases de HTML, la estructura del contenido y la aplicación de estilos, tipografías y distribución visual con CSS.</div>
+              <a class="other-card__link" href="https://github.com/brunoggd/wiki-ysy-a" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="reveal from-right">
+            <article class="other-card">
+              <div class="other-card__head">
+                <span class="other-icon" aria-hidden="true"><img src="./assets/icons/disco.png" alt="" aria-hidden="true"></span>
+                <div class="other-card__title"><b>Reproductor de discos - YSY A</b><small>Angular · TypeScript · RxJS · BehaviorSubject</small></div>
+              </div>
+              <p class="other-card__description">Aplicación web que presenta discos de YSY A con sus portadas, canciones e información complementaria. Centraliza los datos mediante un servicio y comparte su estado entre componentes.</p>
+              <button class="learning-hint" type="button" aria-controls="learning-note-8" aria-expanded="false">Pasá el cursor o tocá para ver lo que aprendí</button>
+              <div class="learning-note" id="learning-note-8" role="tooltip"><strong>Lo que aprendí</strong>Profundicé en los servicios de Angular, la comunicación entre componentes y la gestión de estado reactivo compartido mediante BehaviorSubject.</div>
+              <a class="other-card__link" href="https://github.com/brunoggd/reproductor-discos-ysy-a" target="_blank" rel="noopener noreferrer">Ver repositorio <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-        <p class="lead">
-          Con lo que trabajo en mis proyectos.
-        </p>
+    <section class="section" id="formacion">
+      <div class="section-head reveal">
+        <div><span class="section-kicker">04 / Formación</span><h2>Mi<br>formación.</h2></div>
+        <p class="section-lead">Estudios, certificaciones y cursos que fui sumando para construir mi base técnica y seguir creciendo.</p>
+      </div>
+      <ul class="edu-list">
+          <li class="edu-item is-ongoing reveal from-left">
+            <span class="edu-icon" aria-hidden="true"><img src="./assets/icons/birrete.png" alt="" aria-hidden="true"></span>
+            <div class="edu-body"><span class="edu-type">Carrera universitaria</span><h3>Tecnicatura Universitaria en Programación</h3><p>UTN · Sede Venado Tuerto. Actualmente cursando.</p></div>
+            <span class="edu-status is-ongoing"><span class="dot" aria-hidden="true"></span>En progreso</span>
+          </li>
+          <li class="edu-item reveal from-right">
+            <span class="edu-icon" aria-hidden="true"><img src="./assets/icons/idioma.png" alt="" aria-hidden="true"></span>
+            <div class="edu-body"><span class="edu-type">Idioma · Certificación</span><h3>First Certificate in English (B2)</h3><p>Certificación de inglés de nivel B2 según el Marco Común Europeo.</p></div>
+            <span class="edu-status">✓ Completado</span>
+          </li>
+          <li class="edu-item reveal from-left">
+            <span class="edu-icon" aria-hidden="true"><img src="./assets/icons/base-de-datos.png" alt="" aria-hidden="true"></span>
+            <div class="edu-body"><span class="edu-type">Curso online · SoloLearn</span><h3>Introducción a SQL</h3><p>En este curso aprendí a utilizar el lenguaje de bases de datos SQL estándar para acceder a datos almacenados en bases de datos y manipularlos.</p></div>
+            <span class="edu-status">✓ Completado</span>
+          </li>
+          <li class="edu-item reveal from-right">
+            <span class="edu-icon" aria-hidden="true"><img src="./assets/icons/base-de-datos.png" alt="" aria-hidden="true"></span>
+            <div class="edu-body"><span class="edu-type">Curso online · Desafío Latam</span><h3>Curso de SQL</h3><p>En este curso aprendí a consultar bases de datos con SQL. Desde consultas básicas hasta joins y subconsultas para extraer información valiosa.</p></div>
+            <span class="edu-status">✓ Completado</span>
+          </li>
+          <li class="edu-item reveal from-left">
+            <span class="edu-icon" aria-hidden="true"><img src="./assets/icons/navegador.png" alt="" aria-hidden="true"></span>
+            <div class="edu-body"><span class="edu-type">Curso · 24 horas</span><h3>Curso de HTML y CSS</h3><p>Maquetación web con HTML y estilos con CSS. Duración: 24 horas.</p></div>
+            <span class="edu-status">✓ Completado</span>
+          </li>
+      </ul>
+    </section>
 
-        <div class="stack">
-
-          <div>
-            <h3>Lenguajes</h3>
-
-            <ul class="chips">
-              <li>JavaScript</li>
-              <li>TypeScript</li>
-              <li>Python</li>
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>SQL</li>
-            </ul>
+    <section class="section" id="contacto">
+      <div class="contact-panel reveal from-tilt">
+        <div>
+          <span class="section-kicker">05 / Contacto</span>
+          <h2>¿Hablamos<br>de proyectos?</h2>
+          <p>Si querés conocer más sobre mi trabajo, intercambiar ideas o ponerte en contacto, podés encontrarme acá.</p>
+          <div class="contact-links">
+            <a class="button" href="https://github.com/brunoggd" target="_blank" rel="noopener noreferrer">GitHub<img src="./assets/icons/github.png" alt="" aria-hidden="true"></a>
+            <a class="button secondary" href="https://www.linkedin.com/in/bruno-gonzalez-58b815399" target="_blank" rel="noopener noreferrer">LinkedIn<img src="./assets/icons/linkedin.png" alt="" aria-hidden="true"></a>
+            <a class="button secondary" href="mailto:brunobrunito048@gmail.com">Enviar email<img src="./assets/icons/mail.png" alt="" aria-hidden="true"></a>
           </div>
-
-          <div>
-            <h3>Frameworks y librerías</h3>
-
-            <ul class="chips">
-              <li>Angular</li>
-              <li>RxJS</li>
-              <li>Node.js</li>
-              <li>Express</li>
-              <li>PyQt</li>
-              <li>Pygame</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>Bases de datos y herramientas</h3>
-
-            <ul class="chips">
-              <li>MySQL</li>
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>REST APIs</li>
-            </ul>
-          </div>
-
         </div>
-
-      </section>
-
-      <!-- PROYECTOS DESTACADOS -->
-
-      <section id="proyectos" class="panel reveal">
-
-        <h2>
-          <img src="./assets/icons/rocket.svg" class="heading-icon" alt="">
-          Proyectos destacados
-        </h2>
-
-        <p class="lead">
-          Los que mejor muestran lo que sé hacer hoy.
-        </p>
-
-        <div class="projects">
-
-          <!-- GESTOR DE TORNEOS -->
-
-          <article class="project main reveal">
-
-            <div class="icon" aria-hidden="true">
-
-              <img src="./assets/icons/tennis-ball.svg" class="tennis-icon" alt="">
-
-            </div>
-
-            <div>
-
-              <h3>Gestor de Torneos de Tenis</h3>
-
-              <p>
-                Aplicación web full-stack para organizar y
-                administrar torneos de tenis, con gestión de
-                participantes, sorteos, partidos y resultados.
-              </p>
-
-              <ul class="chips">
-                <li>Angular</li>
-                <li>TypeScript</li>
-                <li>Node.js</li>
-                <li>Express</li>
-                <li>MySQL</li>
-              </ul>
-
-            </div>
-
-            <a class="btn" href="https://github.com/brunoggd/proyecto-final-TUP-Bruno-Gonzalez" target="_blank"
-              rel="noopener noreferrer">
-              Ver repositorio
-            </a>
-
-          </article>
-
-          <!-- GESTOR DE TAREAS -->
-
-          <article class="project reveal">
-
-            <div class="icon" aria-hidden="true">
-
-              <img src="./assets/icons/list-checks.svg" alt="">
-
-            </div>
-
-            <div>
-
-              <h3>Gestor de Tareas</h3>
-
-              <p>
-                Aplicación de escritorio para administrar tareas
-                con prioridades, calendario, persistencia de datos
-                y personalización de temas.
-              </p>
-
-              <ul class="chips">
-                <li>Python</li>
-                <li>PyQt</li>
-                <li>MySQL</li>
-              </ul>
-
-            </div>
-
-            <a class="btn ghost" href="https://github.com/brunoggd/gestor-de-tareas-pyqt" target="_blank"
-              rel="noopener noreferrer">
-              Ver repositorio
-            </a>
-
-          </article>
-
-          <!-- MINI STORE -->
-
-          <article class="project reveal">
-
-            <div class="icon" aria-hidden="true">
-
-              <img src="./assets/icons/shopping-cart.svg" alt="">
-
-            </div>
-
-            <div>
-
-              <h3>Mini Store</h3>
-
-              <p>
-                Aplicación web hecha con Angular para explorar
-                productos, buscar y navegar mediante paginación.
-              </p>
-
-              <ul class="chips">
-                <li>Angular</li>
-                <li>TypeScript</li>
-                <li>DummyJSON API</li>
-              </ul>
-
-            </div>
-
-            <a class="btn ghost" href="https://github.com/brunoggd/mini-store-angular" target="_blank"
-              rel="noopener noreferrer">
-              Ver repositorio
-            </a>
-
-          </article>
-
-        </div>
-
-      </section>
-
-      <!-- OTROS PROYECTOS -->
-
-      <section id="otros" class="panel reveal">
-
-        <h2>
-          <img src="./assets/icons/folder-open.svg" class="heading-icon" alt="">
-          Otros proyectos
-        </h2>
-
-        <p class="lead">
-          Explorá más proyectos y visitá sus repositorios
-          seleccionando cada tarjeta.
-        </p>
-
-        <div class="others-scroll">
-
-          <ul class="others">
-
-            <li class="reveal">
-              <a href="https://github.com/brunoggd/buscador-de-libros" target="_blank" rel="noopener noreferrer">
-
-                <span class="ico">
-                  <img src="./assets/icons/book-open.svg" alt="">
-                </span>
-
-                <div>
-                  <b>Buscador de libros</b>
-                  <span>JavaScript, Web Components y Open Library API</span>
-                </div>
-              </a>
-            </li>
-
-            <li class="reveal">
-              <a href="https://github.com/brunoggd/editor-boton-avanzado" target="_blank" rel="noopener noreferrer">
-
-                <span class="ico">
-                  <img src="./assets/icons/palette.svg" alt="">
-                </span>
-
-                <div>
-                  <b>Editor de botones avanzado</b>
-                  <span>JavaScript y CSS</span>
-                </div>
-              </a>
-            </li>
-
-            <li class="reveal">
-              <a href="https://github.com/brunoggd/app-notas-angular" target="_blank" rel="noopener noreferrer">
-
-                <span class="ico">
-                  <img src="./assets/icons/notebook-pen.svg" alt="">
-                </span>
-
-                <div>
-                  <b>Aplicación de notas</b>
-                  <span>Angular y Beeceptor</span>
-                </div>
-              </a>
-            </li>
-
-            <li class="reveal">
-              <a href="https://github.com/brunoggd/wiki-boca-juniors" target="_blank" rel="noopener noreferrer">
-
-                <span class="ico">
-                  <img src="./assets/icons/shield.svg" alt="">
-                </span>
-
-                <div>
-                  <b>Wiki de Boca Juniors</b>
-                  <span>JavaScript y TheSportsDB API</span>
-                </div>
-              </a>
-            </li>
-
-            <li class="reveal">
-              <a href="https://github.com/brunoggd/buscador-de-jugadores" target="_blank" rel="noopener noreferrer">
-
-                <span class="ico">
-                  <img src="./assets/icons/circle-dot.svg" alt="">
-                </span>
-
-                <div>
-                  <b>Buscador de jugadores</b>
-                  <span>JavaScript y TheSportsDB API</span>
-                </div>
-              </a>
-            </li>
-
-            <li class="reveal">
-              <a href="https://github.com/brunoggd/ejercicios-y-practicas-python" target="_blank"
-                rel="noopener noreferrer">
-
-                <span class="ico">
-                  <img src="./assets/icons/code.svg" alt="">
-                </span>
-
-                <div>
-                  <b>Ejercicios de Python</b>
-                  <span>Prácticas de lógica y fundamentos de programación</span>
-                </div>
-              </a>
-            </li>
-
-            <li class="reveal">
-              <a href="https://github.com/brunoggd/wiki-ysy-a" target="_blank" rel="noopener noreferrer">
-
-                <span class="ico">
-                  <img src="./assets/icons/mic.svg" alt="">
-                </span>
-
-                <div>
-                  <b>Wiki de YSY A</b>
-                  <span>HTML y CSS</span>
-                </div>
-              </a>
-            </li>
-
-            <li class="reveal">
-              <a href="https://github.com/brunoggd/reproductor-discos-ysy-a" target="_blank" rel="noopener noreferrer">
-
-                <span class="ico">
-                  <img src="./assets/icons/disc-3.svg" alt="">
-                </span>
-
-                <div>
-                  <b>Reproductor de discos - YSY A</b>
-                  <span>Angular, TypeScript y RxJS (BehaviorSubject)</span>
-                </div>
-              </a>
-            </li>
-
-          </ul>
-
-        </div>
-
-      </section>
-
-      <!-- CONTACTO -->
-
-      <section id="contacto" class="panel reveal">
-
-        <h2>
-          <img src="./assets/icons/mail.svg" class="heading-icon" alt="">
-          Contacto
-        </h2>
-
-        <p class="lead">
-          Si querés charlar o ver más de mi trabajo, escribime.
-        </p>
-
-        <div class="contact">
-
-          <a class="btn" href="https://github.com/brunoggd" target="_blank" rel="noopener noreferrer">
-
-            <img src="./assets/icons/github.svg" class="icon-svg" alt="">
-
-            <span>GitHub: brunoggd</span>
-          </a>
-
-          <a class="btn" href="https://www.linkedin.com/in/bruno-gonzalez-58b815399" target="_blank"
-            rel="noopener noreferrer">
-
-            <img src="./assets/icons/linkedin.svg" class="icon-svg" alt="">
-
-            <span>LinkedIn: Bruno González</span>
-          </a>
-
-          <a class="btn ghost" href="mailto:brunobrunito048@gmail.com">
-
-            <img src="./assets/icons/mail.svg" class="icon-svg" alt="">
-
-            <span>brunobrunito048@gmail.com</span>
-          </a>
-
-        </div>
-
-      </section>
-
-    </main>
-
-    <!-- FOOTER -->
-
-    <footer>
-      Gracias por visitar mi perfil.
-    </footer>
-
-  </div>
-
-  <!-- =====================================================
-       JAVASCRIPT
-  ===================================================== -->
-
-  <script>
-
-    // Selector de tema claro y oscuro.
-    (function () {
-
-      const root = document.documentElement;
-      const button = document.getElementById('theme');
-      const icon = document.getElementById('theme-icon');
-
-      const mediaQuery = window.matchMedia(
-        '(prefers-color-scheme: dark)'
-      );
-
-      function esTemaOscuro() {
-
-        return root.getAttribute('data-theme') === 'dark' ||
-          (
-            !root.getAttribute('data-theme') &&
-            mediaQuery.matches
-          );
-
-      }
-
-      function actualizarIcono() {
-
-        const temaOscuro = esTemaOscuro();
-
-        icon.src = temaOscuro
-          ? './assets/icons/sun.svg'
-          : './assets/icons/moon.svg';
-
-        button.setAttribute(
-          'aria-label',
-          temaOscuro
-            ? 'Cambiar al tema claro'
-            : 'Cambiar al tema oscuro'
-        );
-
-      }
-
-      button.addEventListener('click', function () {
-
-        const dark = esTemaOscuro();
-
-        root.setAttribute(
-          'data-theme',
-          dark ? 'light' : 'dark'
-        );
-
-        actualizarIcono();
-
+      </div>
+    </section>
+  </main>
+  <footer>Bruno González · Portfolio personal · 2026</footer>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const themeButton = document.getElementById('themeButton');
+  const themeIcon = document.getElementById('themeIcon');
+  const progressBar = document.getElementById('progressBar');
+  const revealItems = [...document.querySelectorAll('.reveal')];
+  const navLinks = [...document.querySelectorAll('nav a')];
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // En pantallas táctiles, el globo se abre con un toque en la pequeña indicación.
+  document.querySelectorAll('.learning-hint').forEach(hint => {
+    hint.addEventListener('click', () => {
+      const card = hint.closest('.other-card');
+      const willOpen = !card.classList.contains('learning-open');
+      document.querySelectorAll('.other-card.learning-open').forEach(openCard => {
+        openCard.classList.remove('learning-open');
+        const openHint = openCard.querySelector('.learning-hint');
+        if (openHint) openHint.setAttribute('aria-expanded', 'false');
       });
+      card.classList.toggle('learning-open', willOpen);
+      hint.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
 
-      // Actualizar el ícono si cambia el tema del sistema.
-      mediaQuery.addEventListener('change', function () {
+  // Dithering Bayer 4x4 con movimiento ambiental lento y discreto.
+  // El canvas utiliza los dos colores de marca; la opacidad lo integra al fondo.
+  const ditherCanvas = document.getElementById('ditherBackground');
+  const ditherContext = ditherCanvas.getContext('2d', { alpha: false });
+  let ditherWidth = 0, ditherHeight = 0, ditherDpr = 1;
+  let ditherFrame = 0, lastDitherDraw = 0, ditherTime = 0;
+  const bayer4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5]
+  ];
+  const ditherCell = 4;
 
-        if (!root.hasAttribute('data-theme')) {
-          actualizarIcono();
+  function resizeDitherBackground() {
+    ditherDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    ditherWidth = window.innerWidth;
+    ditherHeight = window.innerHeight;
+    ditherCanvas.width = Math.round(ditherWidth * ditherDpr);
+    ditherCanvas.height = Math.round(ditherHeight * ditherDpr);
+    ditherCanvas.style.width = `${ditherWidth}px`;
+    ditherCanvas.style.height = `${ditherHeight}px`;
+    ditherContext.setTransform(ditherDpr, 0, 0, ditherDpr, 0, 0);
+    drawDitherBackground(ditherTime);
+  }
+
+  function drawDitherBackground(time = 0) {
+    if (!ditherContext) return;
+    const styles = getComputedStyle(root);
+    const backgroundColor = styles.getPropertyValue('--bg').trim() || '#10130f';
+    const brandColor = styles.getPropertyValue('--accent').trim() || '#c4e28b';
+    ditherContext.fillStyle = backgroundColor;
+    ditherContext.fillRect(0, 0, ditherWidth, ditherHeight);
+
+    // Los focos forman el gradiente detrás del encabezado y se desvanecen
+    // progresivamente hacia el resto del portfolio.
+    const driftX = Math.sin(time * 0.00055) * ditherWidth * 0.05;
+    const driftY = Math.cos(time * 0.00045) * ditherHeight * 0.05;
+    const pulse = 0.95 + Math.sin(time * 0.0013) * 0.07;
+    const gradients = [
+      { x: ditherWidth * 0.78 + driftX, y: ditherHeight * 0.23 + driftY, radius: Math.max(ditherWidth, ditherHeight) * 0.72, strength: 0.19 * pulse },
+      { x: ditherWidth * 0.12 - driftX * 0.65, y: ditherHeight * 0.56 - driftY * 0.55, radius: Math.max(ditherWidth, ditherHeight) * 0.56, strength: 0.085 * pulse }
+    ];
+
+    ditherContext.fillStyle = brandColor;
+    ditherContext.globalAlpha = 1;
+    for (let y = 0, row = 0; y < ditherHeight; y += ditherCell, row++) {
+      for (let x = 0, column = 0; x < ditherWidth; x += ditherCell, column++) {
+        let intensity = 0;
+        for (const gradient of gradients) {
+          const dx = (x + ditherCell * 0.5 - gradient.x) / gradient.radius;
+          const dy = (y + ditherCell * 0.5 - gradient.y) / gradient.radius;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          intensity = Math.max(intensity, gradient.strength * Math.exp(-distance * distance * 3.2));
         }
+        // Ola diagonal que recorre el fondo: hace que los píxeles aparezcan y se apaguen en movimiento.
+        intensity *= 1 + 0.22 * Math.sin(x * 0.012 + y * 0.008 - time * 0.0018);
+        const threshold = (bayer4[row % 4][column % 4] + 0.5) / 16;
+        if (intensity > threshold) {
+          // Cada píxel titila con su propia fase y tiene un pequeño halo de brillo.
+          const seed = Math.sin((column + 1) * 127.1 + (row + 1) * 311.7) * 43758.5453;
+          const noise = seed - Math.floor(seed);
+          const shimmer = 0.7 + 0.3 * Math.sin(time * 0.004 + noise * Math.PI * 2);
+          const isSpark = noise > 0.93;
+          const rareSpark = isSpark
+            ? 0.22 * (0.5 + 0.5 * Math.sin(time * 0.006 + noise * 19))
+            : 0;
+          const alpha = Math.min(0.85, (0.3 + intensity * 0.85) * shimmer + rareSpark);
 
-      });
-
-      actualizarIcono();
-
-    })();
-
-    // Animaciones de aparición al desplazarse.
-    (function () {
-
-      const elementos = document.querySelectorAll('.reveal');
-
-      if (
-        !('IntersectionObserver' in window) ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
-        return;
-      }
-
-      document.documentElement.classList.add('js');
-
-      const observer = new IntersectionObserver(
-        function (entradas, observador) {
-
-          entradas.forEach(function (entrada) {
-
-            if (entrada.isIntersecting) {
-
-              entrada.target.classList.add('visible');
-
-              observador.unobserve(entrada.target);
-
-            }
-
-          });
-
-        },
-        {
-          threshold: 0.08,
-          rootMargin: '0px 0px -25px 0px'
+          // Halo suave (un poco más grande y tenue) y núcleo brillante encima.
+          const halo = isSpark ? 3 : 2;
+          ditherContext.globalAlpha = alpha * (isSpark ? 0.34 : 0.24);
+          ditherContext.fillRect(x - halo, y - halo, ditherCell + halo * 2, ditherCell + halo * 2);
+          ditherContext.globalAlpha = alpha;
+          ditherContext.fillRect(x, y, ditherCell, ditherCell);
         }
-      );
+      }
+    }
+  }
 
-      elementos.forEach(function (elemento) {
-        observer.observe(elemento);
+  function animateDitherBackground(timestamp) {
+    if (document.hidden) {
+      ditherFrame = 0;
+      return;
+    }
+    if (!reduceMotion && timestamp - lastDitherDraw > 33) {
+      ditherTime = timestamp;
+      lastDitherDraw = timestamp;
+      drawDitherBackground(ditherTime);
+    }
+    if (!reduceMotion) ditherFrame = requestAnimationFrame(animateDitherBackground);
+  }
+
+  function startDitherAnimation() {
+    if (!reduceMotion && !ditherFrame && !document.hidden) {
+      ditherFrame = requestAnimationFrame(animateDitherBackground);
+    }
+  }
+
+  window.addEventListener('resize', resizeDitherBackground, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (ditherFrame) cancelAnimationFrame(ditherFrame);
+      ditherFrame = 0;
+    } else {
+      startDitherAnimation();
+    }
+  });
+  resizeDitherBackground();
+  startDitherAnimation();
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    themeButton.setAttribute('title', theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    // ICONOS DEL TEMA: poné acá las rutas de tus imágenes (luna = tema oscuro, sol = tema claro)
+    themeIcon.src = theme === 'dark' ? './assets/icons/luna.png' : './assets/icons/sol.png';
+    drawDitherBackground(ditherTime);
+  }
+  themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
       });
+    }, { threshold: 0.14, rootMargin: '0px 0px -45px 0px' });
+    revealItems.forEach(el => revealObserver.observe(el));
+  }
 
-    })();
+  let scheduled = false;
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = max > 0 ? window.scrollY / max : 0;
+    progressBar.style.width = `${Math.min(1, Math.max(0, amount)) * 100}%`;
+    scheduled = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
 
-  </script>
-
+  if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => sectionObserver.observe(section));
+  }
+})();
+</script>
 </body>
-
 </html>
