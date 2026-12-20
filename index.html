@@ -44,6 +44,12 @@
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
   }
+  /* Anti-scroll horizontal: 'clip' recorta lo que se sale del ancho sin crear un contenedor de scroll
+     (así el topbar sticky sigue funcionando). El body con 'hidden' queda solo como respaldo para navegadores viejos. */
+  html, body { max-width:100%; }
+  body { overflow-wrap:break-word; }
+  @supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+  img { max-width:100%; }
   a { color: inherit; }
   button, a { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
@@ -130,7 +136,7 @@
   .portrait-card img { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
   .portrait-fallback { display:none; width:100%; height:100%; place-items:center; border-radius:inherit; background:var(--surface-2); color:var(--accent); font-size:5rem; font-weight:850; }
   .portrait-tag {
-    position:absolute; z-index:2; right:-2px; bottom:12%; padding:10px 15px;
+    position:absolute; z-index:2; right:0; bottom:12%; padding:10px 15px;
     border:1px solid var(--line); border-radius:999px; background:var(--surface-2);
     color:var(--ink); font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
   }
@@ -145,7 +151,7 @@
   .section-kicker { color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
   h2 { margin:12px 0 0; font-size:clamp(2.5rem, 5.5vw, 5rem); line-height:.95; letter-spacing:-.075em; }
   .section-lead { max-width:430px; justify-self:end; margin:0; color:var(--muted); }
-  .tech-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .tech-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
   .tech-card {
     min-height:220px; padding:26px; border:1px solid var(--line); border-radius:22px;
     background:var(--surface); position:relative; overflow:hidden; transition:transform .25s, border-color .25s;
@@ -303,12 +309,12 @@
     .topbar { gap:14px; padding-left:16px; }
     nav { gap:clamp(10px,1.8vw,18px); }
     nav a { font-size:.8rem; }
-    .hero { grid-template-columns:1fr .65fr; gap:25px; }
-    .tech-grid { grid-template-columns:1fr 1fr; }
+    .hero { grid-template-columns:minmax(0, 1fr) minmax(0, .65fr); gap:25px; }
+    .tech-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
     .project { grid-template-columns:60px minmax(0,1fr); }
     .project .button { grid-column:2; justify-self:start; }
     .project-symbol { width:56px; height:56px; }
-    .section-head { grid-template-columns:1fr; }
+    .section-head { grid-template-columns:minmax(0, 1fr); }
     .section-lead { justify-self:start; }
   }
   @media (max-width:700px) {
@@ -319,27 +325,29 @@
       display:grid; grid-template-columns:minmax(0,1fr) 40px; grid-template-rows:auto auto;
       column-gap:10px; row-gap:7px; align-items:center;
     }
-    .brand { grid-column:1; grid-row:1; font-size:.67rem; letter-spacing:.095em; }
+    .brand { grid-column:1; grid-row:1; min-width:0; font-size:.67rem; letter-spacing:.095em; }
     .brand-mark { width:7px; height:7px; }
     .theme-button { grid-column:2; grid-row:1; justify-self:end; width:38px; height:38px; flex-basis:38px; }
     .theme-button img { width:18px; height:18px; }
     nav { grid-column:1 / -1; grid-row:2; width:100%; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px solid var(--line); }
     nav a { flex:1 1 auto; text-align:center; font-size:.8rem; padding:3px 2px; }
-    .hero { min-height:auto; grid-template-columns:1fr; padding:20px 0 70px; gap:28px; }
+    .hero { min-height:auto; grid-template-columns:minmax(0, 1fr); padding:20px 0 70px; gap:28px; }
     .hero-art { min-height:280px; grid-row:1; }
     .portrait-card { width:205px; }
     .orbit { width:260px; }
     h1 { font-size:clamp(3.2rem, 15vw, 5.2rem); }
     .hero-index { bottom:18px; font-size:.7rem; }
     .section { padding:48px 0; }
-    .tech-grid { grid-template-columns:1fr; }
+    .tech-grid { grid-template-columns:minmax(0, 1fr); }
     .tech-card { min-height:0; }
-    .project { grid-template-columns:1fr; gap:16px; }
+    .project { grid-template-columns:minmax(0, 1fr); gap:16px; }
     .project .button { grid-column:1; }
     .project::before { top:-10px; right:10px; }
-    .others { grid-template-columns:1fr; gap:14px; }
-    .others li.reveal.from-left { transform:perspective(900px) translate3d(-42px,48px,0) rotateY(12deg) rotateZ(-4deg) scale(.94); }
-    .others li.reveal.from-right { transform:perspective(900px) translate3d(42px,48px,0) rotateY(-12deg) rotateZ(4deg) scale(.94); }
+    .others { grid-template-columns:minmax(0, 1fr); gap:14px; }
+    .others li.reveal.from-left { transform:perspective(900px) translate3d(-16px,48px,0) rotateY(8deg) rotateZ(-3deg) scale(.94); }
+    .others li.reveal.from-right { transform:perspective(900px) translate3d(16px,48px,0) rotateY(-8deg) rotateZ(3deg) scale(.94); }
+    .reveal.from-left:not(.is-visible) { transform:translate3d(-18px, 24px, 0) rotate(-1deg); }
+    .reveal.from-right:not(.is-visible) { transform:translate3d(18px, 24px, 0) rotate(1deg); }
     .others li.reveal.is-visible { transform:perspective(900px) translate3d(0,0,0) rotateY(0) rotateZ(0) scale(1); }
     .other-card { min-height:0; padding:20px; }
     .contact-panel { align-items:start; flex-direction:column; }
