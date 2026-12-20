@@ -109,14 +109,14 @@
   .hero-description strong { color:var(--ink); font-weight:650; }
   .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
   .button {
-    display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; line-height:1;
     padding:0 21px; border:1px solid var(--accent); border-radius:999px;
     background:var(--accent); color:var(--accent-ink); text-decoration:none;
     font-size:.9rem; font-weight:750; transition:transform .22s, box-shadow .22s, background .22s;
   }
   .button:hover { transform:translateY(-3px); box-shadow:0 10px 30px var(--glow); }
   .button.secondary { background:transparent; color:var(--ink); border-color:var(--line); }
-  .button img { width:16px; height:16px; object-fit:contain; }
+  .button img { display:block; flex:0 0 auto; align-self:center; width:16px; height:16px; object-fit:contain; }
   /* Tema oscuro: los botones principales tienen fondo verde claro, así que los iconos
      (también verde claro) se oscurecen para que contrasten. Aplica a «Explorar proyectos» y al GitHub de Contacto. */
   :root[data-theme="dark"] .button:not(.secondary) img { filter:brightness(0) opacity(.82); }
@@ -134,7 +134,14 @@
     box-shadow:var(--shadow); transform:rotate(5deg); overflow:hidden;
   }
   .portrait-card img { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
-  .portrait-fallback { display:none; width:100%; height:100%; place-items:center; border-radius:inherit; background:var(--surface-2); color:var(--accent); font-size:5rem; font-weight:850; }
+  /* Respaldo de la foto: contenedor oculto que JS muestra (onerror) solo si falla la foto principal.
+     Si la imagen de respaldo tampoco carga, se oculta y se muestra el texto centrado en el medio. */
+  .portrait-card .portrait-fallback {
+    display:none; width:100%; height:100%; box-sizing:border-box;
+    align-items:center; justify-content:center; text-align:center; border-radius:inherit;
+    color:var(--muted); font-size:.9rem; font-weight:650; line-height:1.4;
+  }
+  .portrait-fallback-text { display:none; padding:28px; }
   .portrait-tag {
     position:absolute; z-index:2; right:0; bottom:12%; padding:10px 15px;
     border:1px solid var(--line); border-radius:999px; background:var(--surface-2);
@@ -410,8 +417,11 @@
       <div class="hero-art" aria-label="Retrato de Bruno González">
         <div class="orbit"></div>
         <div class="portrait-card">
-          <img src="https://github.com/brunoggd.png?size=500" width="500" height="600" alt="Foto de perfil de Bruno González" fetchpriority="high" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-          <div class="portrait-fallback" aria-hidden="true">BG</div>
+          <img src="https://github.com/brunoggd.png?size=500" width="500" height="600" alt="Foto de perfil de Bruno González" fetchpriority="high" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="portrait-fallback">
+            <img src="./assets/imgs/perfil.jpg" width="500" height="600" alt="Foto de perfil de respaldo de Bruno González" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="portrait-fallback-text" aria-hidden="true">Foto de perfil de respaldo de Bruno González</span>
+          </div>
         </div>
         <span class="portrait-tag">Construyendo ideas</span>
       </div>
